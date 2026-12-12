@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Bean Jar Challenge</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <img src="images/logo.png" alt="Trailhead Coffee Roasters" class="logo">
+    <p id="clock">Loading the clock...</p>
+  </header>
+
+  <main>
+    <h1>The Bean Jar Challenge</h1>
+    <p id="intro">Guess how many beans are in the jar.</p>
+
+    <img id="jarImage" src="images/info.png" alt="A jar full of coffee beans">
+
+    <div class="guess-box">
+      <label for="guessInput">Your guess:</label>
+      <input type="number" id="guessInput" min="1" max="100">
+      <button id="guessButton">Guess</button>
+    </div>
+
+    <p id="message" class="info">Type a number and click Guess.</p>
+    <p class="tries">Tries left: <span id="triesLeft">7</span></p>
+
+    <h2>Your guesses</h2>
+    <ul id="guessList"></ul>
+
+    <button id="newGameButton" class="secondary">New game</button>
+  </main>
+
+  <footer>
+    <p>Trailhead Coffee Roasters &middot; CSIS 1280 Module 9</p>
+  </footer>
+
+  <!-- Step 0.2: link game.js on the line below -->
+
+</body>
+</html>

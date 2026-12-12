@@ -1,0 +1,105 @@
+@charset "utf-8";
+/*
+   Case Study: Getting Started with CSS
+   Trailhead Coffee Roasters
+   Typographic Style Sheet
+   Author: [Student Name]
+   Date:   2026-09-16
+   Filename: th_styles.css
+   NOTE: Page layout (the columns) is provided in th_layout.css.
+   This file is only about color, fonts, selectors, and content.
+*/
+/* HTML and Body Styles */
+html {
+   background-color: hsl(28, 40%, 68%);
+}
+body {
+   color: rgb(74, 60, 50);
+   background-color: rgb(250, 245, 238);
+   font-family: Verdana, Geneva, sans-serif;
+}
+/* Centering the Logo (a block-level image) */
+body > header img {
+   display: block;      /* images are inline by default; make it a block */
+   width: 55%;          /* narrower than its container so there is room to center */
+   margin: 0 auto;      /* auto left/right margins split the leftover space evenly */
+}
+/* Heading Styles */
+h1 {
+   font-size: 2.2em;
+}
+h2 {
+   font-size: 1.5em;
+}
+h1, h2 {
+   font-family: "Trebuchet MS", Verdana, Geneva, sans-serif;
+   letter-spacing: 0.1em;
+}
+article#about_th h1 {
+   color: white;
+   background-color: rgb(59, 38, 26);
+}
+article#about_th h2 {
+   color: white;
+   background-color: rgb(150, 96, 58);
+}
+/* Aside and Blockquote Styles */
+aside {
+   font-size: 0.8em;
+}
+aside blockquote {
+   color: rgb(52, 120, 120);
+   margin: 20px 5px;
+   quotes: "\201C" "\201D";
+}
+aside blockquote::before {
+   content: open-quote;
+   font-family: 'Times New Roman', Times, serif;
+   font-size: 1.6em;
+   font-weight: bold;
+}
+aside blockquote::after {
+   content: close-quote;
+   font-family: 'Times New Roman', Times, serif;
+   font-size: 1.6em;
+   font-weight: bold;
+}
+/* Navigation Styles */
+nav {
+   font-size: 0.8em;
+}
+nav > ul {
+   line-height: 2em;
+   list-style-type: none;
+   padding-left: 5px;
+}
+nav > ul > li.newgroup {
+   margin-top: 20px;
+}
+nav > ul > li > a:link, nav > ul > li > a:visited {
+   color: rgb(120, 110, 100);
+   text-decoration: none;
+}
+nav > ul > li > a:hover, nav > ul > li > a:active {
+   color: rgb(0, 150, 136);
+   text-decoration: underline;
+}
+/* List Styles */
+article#about_th ul li:first-of-type {
+   list-style-image: url(espresso.png);
+}
+article#about_th ul li:nth-of-type(2) {
+   list-style-image: url(pourover.png);
+}
+article#about_th ul li:last-of-type {
+   list-style-image: url(coldbrew.png);
+}
+/* Footer Styles */
+body > footer address {
+   background-color: rgb(59, 38, 26);
+   color: white;
+   color: rgba(255, 255, 255, 0.7);
+   font: normal small-caps bold 0.9em/3em
+         "Trebuchet MS", Verdana, Geneva, sans-serif;
+   text-align: center;   /* centers the inline text inside this block */
+}

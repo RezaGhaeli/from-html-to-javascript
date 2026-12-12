@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+   <!--
+      Case Study 5B Practice: Open Mic Sign-Up
+      Trailhead Coffee Roasters — Sign-up received
+
+      This page is GIVEN — do not edit it. It stands in for the program on a web
+      server that would normally receive the form. A few lines of JavaScript read
+      the name=value pairs your form sent in the address bar and list them below.
+
+      Filename: thanks.html
+   -->
+   <meta charset="utf-8" />
+   <meta name="viewport" content="width=device-width, initial-scale=1" />
+   <title>Thank You | Trailhead Coffee Roasters</title>
+   <link href="styles.css" rel="stylesheet" />
+</head>
+
+<body>
+   <div class="page">
+
+      <header>
+         <img class="logo" src="images/logo.png" alt="Trailhead Coffee Roasters" />
+         <p class="tagline">Small-batch coffee, fresh from the trail.</p>
+      </header>
+
+      <section class="thanks">
+         <h1>Thank you, you are on the list!</h1>
+         <p>This is what your browser sent. Each row is one <strong>name</strong>
+            attribute and the <strong>value</strong> the visitor chose or typed.</p>
+
+         <table>
+            <thead>
+               <tr><th>name</th><th>value</th></tr>
+            </thead>
+            <tbody id="rows">
+               <tr><td colspan="2">Nothing was sent. Did your form use method="get"?</td></tr>
+            </tbody>
+         </table>
+
+         <p>The same data, exactly as it appears after the <strong>?</strong> in the address bar:</p>
+         <code id="raw">(empty)</code>
+
+         <a class="btn" href="signup.html">&larr; Back to the form</a>
+      </section>
+
+   </div>
+
+   <script>
+      // Read the query string (everything after the ?) and show each name=value pair.
+      const params = new URLSearchParams(window.location.search);
+      const rows = document.getElementById("rows");
+      if (window.location.search.length > 1) {
+         rows.innerHTML = "";
+         for (const [name, value] of params) {
+            const tr = document.createElement("tr");
+            const th = document.createElement("td");
+            const td = document.createElement("td");
+            th.textContent = name;
+            td.textContent = value === "" ? "(left empty)" : value;
+            tr.append(th, td);
+            rows.append(tr);
+         }
+         document.getElementById("raw").textContent = window.location.search.substring(1);
+      }
+   </script>
+</body>
+</html>

@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+   <!--
+      Case Study 5B: Building Forms
+      Trailhead Coffee Roasters — Book a Class
+      Author: [Student Name]
+      Date:   [Date]
+
+      Filename: book.html
+   -->
+   <meta charset="utf-8" />
+   <meta name="viewport" content="width=device-width, initial-scale=1" />
+   <title>Book a Class | Trailhead Coffee Roasters</title>
+   <link href="styles.css" rel="stylesheet" />
+   <link href="forms.css" rel="stylesheet" />
+</head>
+
+<body>
+   <div class="page">
+
+      <header>
+         <img class="logo" src="images/logo.png" alt="Trailhead Coffee Roasters" />
+         <p class="tagline">Small-batch coffee, fresh from the trail.</p>
+      </header>
+
+      <nav>
+         <ul>
+            <li><a href="#">Menu</a></li>
+            <li><a href="#">Beans</a></li>
+            <li><a href="#" id="currentPage">Classes</a></li>
+            <li><a href="#">Visit</a></li>
+            <li><a href="#">About</a></li>
+            <li class="cta"><a href="#book">Book a Seat</a></li>
+         </ul>
+      </nav>
+
+      <section class="booking" id="book">
+         <h1>Book a Class</h1>
+         <p class="intro">Classes run every Saturday in November and December, in our roastery at
+            27 Ridgeline Ave. Fill in the form and we will email you a confirmation within one
+            business day.</p>
+         <form class="booking-form" action="thanks.html" method="get">
+            <fieldset>
+               <legend>About You</legend>
+               <div class="field">
+                  <label for="name">Full name</label>
+                  <input type="text" id="name" name="name"
+                         placeholder="Jordan Lee" autocomplete="name" required />
+               </div>
+               <div class="field">
+                  <label for="email">Email</label>
+                  <input type="email" id="email" name="email"
+                         placeholder="you@example.com" autocomplete="email" required />
+               </div>
+               <div class="field">
+                  <label for="phone">Phone</label>
+                  <input type="tel" id="phone" name="phone" placeholder="503-555-0123"
+                         pattern="[0-9]{3}-[0-9]{3}-[0-9]{4}"
+                         title="Use the format 503-555-0123" />
+               </div>
+            </fieldset>
+            <fieldset>
+               <legend>Your Class</legend>
+               <div class="field">
+                  <label for="class">Class</label>
+                  <select id="class" name="class" required>
+                     <option value="">-- Choose a class --</option>
+                     <optgroup label="Brewing">
+                        <option value="barista-basics">Home Barista Basics ($45)</option>
+                        <option value="pour-over">Pour-Over Lab ($35)</option>
+                        <option value="cold-brew">Cold Brew &amp; Iced Drinks ($35)</option>
+                     </optgroup>
+                     <optgroup label="Milk and Art">
+                        <option value="latte-art">Latte Art Workshop ($55)</option>
+                     </optgroup>
+                     <optgroup label="Tasting and Roasting">
+                        <option value="cupping">Cupping 101 ($25)</option>
+                        <option value="roasting">Roasting at Home ($70)</option>
+                     </optgroup>
+                  </select>
+               </div>
+               <div class="field">
+                  <label for="date">Saturday</label>
+                  <input type="date" id="date" name="date"
+                         min="2026-11-07" max="2026-12-19" step="7" required />
+               </div>
+               <div class="field">
+                  <label for="seats">Seats</label>
+                  <input type="number" id="seats" name="seats" min="1" max="4" value="1" />
+               </div>
+               <fieldset class="group">
+                  <legend>Your coffee experience</legend>
+                  <div class="choices">
+                     <label><input type="radio" name="experience" value="beginner" checked />
+                        Total beginner</label>
+                     <label><input type="radio" name="experience" value="home-brewer" />
+                        I brew at home</label>
+                     <label><input type="radio" name="experience" value="pro" />
+                        I work in a caf&eacute;</label>
+                  </div>
+               </fieldset>
+               <div class="field">
+                  <label for="strength">How strong?</label>
+                  <div class="range">
+                     <span>Mild</span>
+                     <input type="range" id="strength" name="strength"
+                            min="1" max="5" value="3" />
+                     <span>Bold</span>
+                  </div>
+               </div>
+            </fieldset>
+            <fieldset>
+               <legend>Extras</legend>
+               <fieldset class="group">
+                  <legend>Add to my booking</legend>
+                  <div class="choices">
+                     <label><input type="checkbox" name="extras" value="beans" />
+                        Extra bag of beans (+$18)</label>
+                     <label><input type="checkbox" name="extras" value="oat-milk" />
+                        Oat milk instead of dairy</label>
+                     <label><input type="checkbox" name="extras" value="step-free" />
+                        Step-free seating</label>
+                  </div>
+               </fieldset>
+               <div class="field">
+                  <label for="notes">Anything else?</label>
+                  <textarea id="notes" name="notes" rows="4" maxlength="300"
+                            placeholder="Allergies, questions, or a note for the barista"></textarea>
+               </div>
+            </fieldset>
+            <div class="form-buttons">
+               <button type="reset">Clear Form</button>
+               <button type="submit">Book My Seat</button>
+            </div>
+         </form>
+      </section>
+
+      <footer>
+         <div class="footer-cols">
+            <div>
+               <h2>Visit</h2>
+               <p>27 Ridgeline Ave.<br />Portland, OR 97212</p>
+            </div>
+            <div>
+               <h2>Roastery Hours</h2>
+               <p>Mon&ndash;Fri: 7 a.m. &ndash; 6 p.m.<br />Sat&ndash;Sun: 8 a.m. &ndash; 5 p.m.</p>
+            </div>
+            <div>
+               <h2>Questions?</h2>
+               <p><a href="mailto:classes@trailhead.example">classes@trailhead.example</a></p>
+            </div>
+            <div>
+               <h2>Listen</h2>
+               <p><a href="#radio">Trailhead Radio</a><br /><a href="#tour">Roastery tour</a></p>
+            </div>
+         </div>
+         <p class="copyright">Trailhead Coffee Roasters &copy; 2026</p>
+      </footer>
+
+   </div>
+</body>
+</html>

@@ -1,0 +1,1099 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Session 1 Build-Along — HTML &amp; CSS</title>
+<style>
+  :root{
+    --paper:#e8ecef;
+    --panel:#ffffff;
+    --ink:#16242c;
+    --ink-soft:#5d6d75;
+    --rule:#ccd7dd;
+    --accent:#14616e;
+    --accent-soft:#d9ebed;
+    --done:#2f7d4f;
+    --warn:#8f5510;
+    --code-bg:#12252c;
+    --code-fg:#e0eaed;
+    --sans:ui-sans-serif,system-ui,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+    --mono:ui-monospace,"SF Mono","Cascadia Mono",Menlo,Consolas,monospace;
+    --edit-size:14px;
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body{
+    margin:0;
+    background:var(--paper);
+    background-image:radial-gradient(var(--rule) 1px, transparent 1px);
+    background-size:22px 22px;
+    color:var(--ink);
+    font-family:var(--sans);
+    font-size:15px;
+    line-height:1.5;
+  }
+  a{color:var(--accent)}
+
+  /* ---------- header ---------- */
+  header.top{
+    background:var(--panel);
+    border-bottom:1px solid var(--rule);
+    padding:10px 20px 0;
+  }
+  .titlebar{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+  .titlebar h1{
+    font-family:var(--serif);
+    font-size:19px;font-weight:600;margin:0;letter-spacing:.01em;
+  }
+  .titlebar .course{color:var(--ink-soft);font-size:13px}
+  .titlebar .spacer{flex:1}
+  .sizectl{display:flex;gap:4px;align-items:center;color:var(--ink-soft);font-size:12px}
+
+  .track{display:flex;gap:2px;margin:10px -20px 0;padding:0 20px;overflow-x:auto}
+  .step{
+    appearance:none;border:0;background:transparent;cursor:pointer;
+    font:inherit;color:var(--ink-soft);
+    padding:7px 12px 9px;border-bottom:3px solid transparent;
+    white-space:nowrap;display:flex;align-items:center;gap:7px;
+  }
+  .step:hover{color:var(--ink)}
+  .step[aria-current="true"]{color:var(--ink);border-bottom-color:var(--accent);font-weight:600}
+  .step .pip{
+    width:18px;height:18px;border-radius:50%;border:1.5px solid var(--rule);
+    display:grid;place-items:center;font-size:11px;font-weight:600;color:var(--ink-soft);
+    flex:none;
+  }
+  .step[aria-current="true"] .pip{border-color:var(--accent);color:var(--accent)}
+  .step.done .pip{background:var(--done);border-color:var(--done);color:#fff}
+  .step:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+
+  /* ---------- layout ---------- */
+  .shell{
+    display:grid;
+    grid-template-columns:320px minmax(0,1fr) minmax(0,1fr);
+    gap:14px;
+    padding:14px 20px 20px;
+    height:calc(100% - 92px);
+    min-height:0;
+  }
+  .pane{
+    background:var(--panel);
+    border:1px solid var(--rule);
+    display:flex;flex-direction:column;min-height:0;overflow:hidden;
+  }
+  .pane > h2{
+    margin:0;padding:8px 12px;
+    font-size:12px;font-weight:600;letter-spacing:.02em;color:var(--ink-soft);
+    border-bottom:1px solid var(--rule);
+    display:flex;align-items:center;gap:8px;flex:none;
+  }
+  .pane > h2 .spacer{flex:1}
+  .body{overflow:auto;padding:14px;min-height:0}
+
+  /* ---------- brief ---------- */
+  .brief h3{font-family:var(--serif);font-size:20px;margin:0 0 6px;font-weight:600}
+  .brief .why{color:var(--ink-soft);font-size:13px;margin:0 0 14px}
+  .brief p.lead{font-family:var(--serif);font-size:15.5px;line-height:1.55;margin:0 0 14px}
+  .brief code{font-family:var(--mono);font-size:12.5px;background:var(--accent-soft);padding:1px 4px;border-radius:2px}
+
+  .goals{list-style:none;margin:0 0 16px;padding:0;border-top:1px solid var(--rule)}
+  .goals li{
+    display:flex;gap:10px;align-items:flex-start;
+    padding:9px 2px;border-bottom:1px solid var(--rule);font-size:13.5px;
+  }
+  .goals .box{
+    flex:none;width:17px;height:17px;margin-top:1px;border:1.5px solid var(--rule);
+    border-radius:3px;display:grid;place-items:center;color:#fff;font-size:11px;line-height:1;
+  }
+  .goals li.hit .box{background:var(--done);border-color:var(--done)}
+  .goals li.hit{color:var(--ink-soft)}
+
+  .stamp{
+    display:none;margin:0 0 14px;padding:9px 12px;
+    background:#e9f4ec;border-left:3px solid var(--done);color:#1f5c39;font-size:13.5px;
+  }
+  .stamp.show{display:block}
+  .stamp strong{font-weight:600}
+
+  .helpbox{margin-top:6px}
+  .hint{
+    background:#fbf4e9;border-left:3px solid var(--warn);
+    padding:9px 12px;margin:0 0 8px;font-size:13.5px;color:#5f3d0c;
+  }
+  .hint code{background:#f0e2cc}
+  pre.answer{
+    background:var(--code-bg);color:var(--code-fg);font-family:var(--mono);
+    font-size:12px;line-height:1.45;padding:12px;margin:8px 0;overflow:auto;max-height:260px;
+  }
+
+  /* ---------- buttons ---------- */
+  button.act{
+    font:inherit;font-size:13px;
+    background:var(--panel);color:var(--ink);
+    border:1px solid var(--rule);padding:5px 11px;cursor:pointer;border-radius:3px;
+  }
+  button.act:hover{border-color:var(--accent);color:var(--accent)}
+  button.act:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+  button.act.solid{background:var(--accent);border-color:var(--accent);color:#fff}
+  button.act.solid:hover{background:#0f4d57;color:#fff}
+  button.act.mini{padding:3px 8px;font-size:12px}
+  .row{display:flex;gap:8px;flex-wrap:wrap}
+
+  /* ---------- editor ---------- */
+  .tabs{display:flex;gap:2px}
+  .tab{
+    appearance:none;border:0;background:transparent;font:inherit;font-size:12px;font-weight:600;
+    color:var(--ink-soft);cursor:pointer;padding:4px 10px;border-radius:3px;
+  }
+  .tab[aria-selected="true"]{background:var(--accent-soft);color:var(--accent)}
+  textarea.editor{
+    flex:1;width:100%;border:0;resize:none;outline:none;
+    background:var(--code-bg);color:var(--code-fg);
+    font-family:var(--mono);font-size:var(--edit-size);line-height:1.6;
+    padding:14px;tab-size:2;min-height:0;
+  }
+  textarea.editor::selection{background:#2e5a66}
+
+  /* ---------- preview ---------- */
+  iframe.preview{flex:1;width:100%;border:0;background:#fff;min-height:0}
+  .notice{
+    flex:none;font-size:11.5px;color:var(--ink-soft);
+    padding:6px 12px;border-top:1px solid var(--rule);background:#f7f9fa;
+  }
+
+  /* ---------- intro screen ---------- */
+  .intro{grid-column:1 / -1;overflow:auto}
+  .intro .body{padding:30px 34px 40px;max-width:none}
+  .intro-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:40px;align-items:start}
+  @media (max-width:900px){.intro-grid{grid-template-columns:1fr;gap:26px}}
+  .intro h3{font-family:var(--serif);font-size:27px;margin:0 0 10px;font-weight:600;line-height:1.2}
+  .intro p{font-family:var(--serif);font-size:16px;line-height:1.6;max-width:62ch;margin:0 0 14px}
+
+  .anatomy{margin:6px 0 18px}
+  .tagline{
+    font-family:var(--mono);font-size:clamp(26px,4.2vw,46px);
+    display:flex;flex-wrap:wrap;align-items:center;gap:2px;
+  }
+  .part{
+    appearance:none;border:0;font:inherit;cursor:pointer;background:transparent;color:var(--ink);
+    padding:4px 6px;border-bottom:4px solid transparent;transition:background .12s,border-color .12s;
+  }
+  .part:hover{background:var(--accent-soft)}
+  .part[aria-pressed="true"]{background:var(--accent-soft);border-bottom-color:var(--accent);color:var(--accent)}
+  .part:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  .partcaption{
+    margin-top:12px;min-height:74px;padding:12px 14px;
+    background:#f7f9fa;border-left:3px solid var(--accent);
+  }
+  .partcaption strong{display:block;font-size:13px;margin-bottom:3px}
+  .partcaption span{font-size:14px;color:var(--ink-soft);font-family:var(--serif)}
+
+  .burger{display:flex;flex-direction:column;gap:5px;width:200px;margin:0 0 14px}
+  .layer{padding:9px 12px;font-size:13px;border-radius:4px;text-align:center}
+  .layer.bun{background:#e2b877;color:#4a3312}
+  .layer.fill{background:#93b96a;color:#2b3d17}
+
+  .checklist{list-style:none;margin:0;padding:0}
+  .checklist li{
+    padding:10px 0 10px 26px;border-bottom:1px solid var(--rule);font-size:14px;position:relative;
+  }
+  .checklist li::before{
+    content:"";position:absolute;left:2px;top:15px;
+    width:9px;height:9px;border:1.5px solid var(--accent);border-radius:2px;
+  }
+  .checklist li b{font-weight:600}
+  .kbd{
+    font-family:var(--mono);font-size:12px;background:#fff;border:1px solid var(--rule);
+    border-bottom-width:2px;border-radius:3px;padding:1px 5px;
+  }
+
+  @media (max-width:980px){
+    .shell{grid-template-columns:1fr;height:auto;overflow:visible}
+    .pane{height:auto}
+    .pane.editorpane,.pane.previewpane{min-height:400px}
+    body{height:auto}
+  }
+  @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="titlebar">
+    <h1>Session 1 Build-Along</h1>
+    <span class="course">Web Development &mdash; HTML &amp; CSS foundations</span>
+    <span class="spacer"></span>
+    <span class="sizectl">
+      Editor text
+      <button class="act mini" id="fontDown" title="Smaller editor text">A&minus;</button>
+      <button class="act mini" id="fontUp" title="Larger editor text">A+</button>
+    </span>
+  </div>
+  <nav class="track" id="track" aria-label="Challenges"></nav>
+</header>
+
+<main class="shell" id="shell"></main>
+
+<script>
+"use strict";
+
+/* ------------------------------------------------------------------ *
+ *  Placeholder artwork used whenever a student points <img> at a
+ *  local file that does not exist inside this single-file tool.
+ * ------------------------------------------------------------------ */
+var PLACEHOLDER = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(
+  '<svg xmlns="http://www.w3.org/2000/svg" width="480" height="300" viewBox="0 0 480 300">' +
+  '<rect width="480" height="300" fill="#dbe4e8"/>' +
+  '<circle cx="240" cy="118" r="52" fill="#a9c3cc"/>' +
+  '<path d="M40 300 L180 150 L268 240 L330 186 L440 300 Z" fill="#7fa3ae"/>' +
+  '<text x="240" y="282" font-family="monospace" font-size="15" fill="#3c5560" text-anchor="middle">stand-in image</text>' +
+  '</svg>'
+);
+
+/* ------------------------------------------------------------------ *
+ *  Challenges
+ * ------------------------------------------------------------------ */
+var LEVELS = [
+  {
+    id: 'intro',
+    tab: 'Start here',
+    kind: 'intro'
+  },
+
+  {
+    id: 'first',
+    tab: '1 · First page',
+    title: 'Your first page',
+    why: 'Every page you ever build starts from these six lines.',
+    lead: 'The starter below is an empty HTML document: a doctype, an <code>html</code> element, a <code>head</code> the reader never sees, and a <code>body</code> that holds everything on screen. Give the page a title, a heading, and a paragraph — in your own words, about anything you like.',
+    notice: 'The preview updates as you type. Nothing is saved when you close the tab, so use Save page before you leave.',
+    html:
+'<!DOCTYPE html>\n' +
+'<html lang="en">\n' +
+'<head>\n' +
+'  <meta charset="UTF-8">\n' +
+'  <title></title>\n' +
+'</head>\n' +
+'<body>\n' +
+'\n' +
+'  <!-- everything on screen goes between the body tags -->\n' +
+'\n' +
+'</body>\n' +
+'</html>\n',
+    goals: [
+      { text: 'The first line is <code>&lt;!DOCTYPE html&gt;</code>',
+        test: function (d) { return !!d.doctype; } },
+      { text: 'The <code>&lt;title&gt;</code> says something (look at the browser tab)',
+        test: function (d) { return d.title.trim().length > 2; } },
+      { text: 'One <code>&lt;h1&gt;</code> with your own text in it',
+        test: function (d) { var h = d.querySelectorAll('h1'); return h.length === 1 && h[0].textContent.trim().length > 2; } },
+      { text: 'At least one <code>&lt;p&gt;</code> underneath it',
+        test: function (d) { return anyText(d.querySelectorAll('p'), 10); } }
+    ],
+    hints: [
+      'Tags come in pairs. Whatever you open, you close: <code>&lt;h1&gt;</code> … <code>&lt;/h1&gt;</code>.',
+      'The title goes <em>between</em> the two title tags that are already there, not inside the angle brackets.'
+    ],
+    answer:
+'<body>\n' +
+'  <h1>Discover VR</h1>\n' +
+'  <p>Exploring the endless possibilities of virtual reality.</p>\n' +
+'</body>\n'
+  },
+
+  {
+    id: 'headings',
+    tab: '2 · Headings',
+    title: 'Headings build the outline',
+    why: 'Headings are structure, not font size. Screen readers and search engines read them as a table of contents.',
+    lead: 'You are building the front page of a small VR blog. It needs one page title, a section heading for the article list, and a heading for each article with a paragraph of its own. Resist the urge to pick a heading because it "looks the right size" — pick it because of where it sits in the outline.',
+    notice: 'Try deleting the h2 for a moment and ask yourself whether the page still makes sense read aloud.',
+    html:
+'<!DOCTYPE html>\n' +
+'<html lang="en">\n' +
+'<head>\n' +
+'  <meta charset="UTF-8">\n' +
+'  <title>Discover VR</title>\n' +
+'</head>\n' +
+'<body>\n' +
+'\n' +
+'  <h1>Discover VR</h1>\n' +
+'  <p>Exploring the endless possibilities of virtual reality</p>\n' +
+'\n' +
+'  <!-- 1. a section heading for the article list -->\n' +
+'\n' +
+'  <!-- 2. two articles: a heading and a paragraph each -->\n' +
+'\n' +
+'</body>\n' +
+'</html>\n',
+    goals: [
+      { text: 'Exactly one <code>&lt;h1&gt;</code> on the page',
+        test: function (d) { return d.querySelectorAll('h1').length === 1; } },
+      { text: 'One <code>&lt;h2&gt;</code> introducing the article list',
+        test: function (d) { return anyText(d.querySelectorAll('h2'), 3); } },
+      { text: 'Two <code>&lt;h3&gt;</code> headings, one per article',
+        test: function (d) { return d.querySelectorAll('h3').length >= 2; } },
+      { text: 'Every <code>&lt;h3&gt;</code> is followed by a paragraph',
+        test: function (d) {
+          var h3 = d.querySelectorAll('h3');
+          if (!h3.length) { return false; }
+          for (var i = 0; i < h3.length; i++) {
+            var n = h3[i].nextElementSibling;
+            if (!n || n.tagName !== 'P' || n.textContent.trim().length < 10) { return false; }
+          }
+          return true;
+        } }
+    ],
+    hints: [
+      'The outline you want is: h1 → h2 → h3, h3. Never jump from h1 straight to h3.',
+      'Order matters for the last goal: the paragraph must come immediately after its heading.'
+    ],
+    answer:
+'  <h2>VR News and Articles</h2>\n' +
+'\n' +
+'  <h3>VR Transforming the Classroom Experience</h3>\n' +
+'  <p>Universities are replacing field trips with headsets, and the results are surprising.</p>\n' +
+'\n' +
+'  <h3>Real-World Applications of VR in Engineering</h3>\n' +
+'  <p>Design reviews now happen at full scale, months before anything is built.</p>\n'
+  },
+
+  {
+    id: 'lists',
+    tab: '3 · Lists',
+    title: 'Lists, and lists inside lists',
+    why: 'Menus, steps, ingredients, navigation — a startling amount of the web is lists.',
+    lead: 'Add a navigation menu at the top and a numbered reading list at the bottom. One menu item needs a sub-menu, which means putting a whole list <em>inside</em> a list item. Indent your code as you nest it; you will need that habit within the hour.',
+    notice: 'Unordered means the order carries no meaning. Ordered means it does. Bullet shape is a CSS decision, not an HTML one.',
+    html:
+'<!DOCTYPE html>\n' +
+'<html lang="en">\n' +
+'<head>\n' +
+'  <meta charset="UTF-8">\n' +
+'  <title>Discover VR</title>\n' +
+'</head>\n' +
+'<body>\n' +
+'\n' +
+'  <h1>Discover VR</h1>\n' +
+'  <p>Exploring the endless possibilities of virtual reality</p>\n' +
+'\n' +
+'  <!-- 1. menu: Main, VR Insights, VR News, Get in Touch\n' +
+'          give "Get in Touch" a sub-list: Email, Phone, Address -->\n' +
+'\n' +
+'  <h2>VR News and Articles</h2>\n' +
+'\n' +
+'  <h3>VR Transforming the Classroom Experience</h3>\n' +
+'  <p>Universities are replacing field trips with headsets.</p>\n' +
+'\n' +
+'  <h3>Where to start</h3>\n' +
+'\n' +
+'  <!-- 2. a numbered list of at least three things to read first -->\n' +
+'\n' +
+'</body>\n' +
+'</html>\n',
+    goals: [
+      { text: 'A <code>&lt;ul&gt;</code> menu with four items',
+        test: function (d) {
+          var uls = d.querySelectorAll('ul');
+          for (var i = 0; i < uls.length; i++) {
+            if (directChildren(uls[i], 'LI').length >= 4) { return true; }
+          }
+          return false;
+        } },
+      { text: 'A numbered <code>&lt;ol&gt;</code> with at least three items',
+        test: function (d) {
+          var ols = d.querySelectorAll('ol');
+          for (var i = 0; i < ols.length; i++) {
+            if (directChildren(ols[i], 'LI').length >= 3) { return true; }
+          }
+          return false;
+        } },
+      { text: 'One list nested inside an <code>&lt;li&gt;</code>',
+        test: function (d) { return !!d.querySelector('li ul, li ol'); } },
+      { text: 'Every <code>&lt;li&gt;</code> actually has words in it',
+        test: function (d) {
+          var li = d.querySelectorAll('li');
+          if (li.length < 7) { return false; }
+          for (var i = 0; i < li.length; i++) {
+            if (li[i].textContent.trim().length === 0) { return false; }
+          }
+          return true;
+        } }
+    ],
+    hints: [
+      'A nested list goes <em>before</em> the closing <code>&lt;/li&gt;</code> of its parent item, not after it.',
+      'If your sub-menu appears as a fifth top-level item, your closing <code>&lt;/li&gt;</code> is in the wrong place.'
+    ],
+    answer:
+'  <ul>\n' +
+'    <li>Main</li>\n' +
+'    <li>VR Insights</li>\n' +
+'    <li>VR News</li>\n' +
+'    <li>Get in Touch\n' +
+'      <ol>\n' +
+'        <li>Email</li>\n' +
+'        <li>Phone</li>\n' +
+'        <li>Address</li>\n' +
+'      </ol>\n' +
+'    </li>\n' +
+'  </ul>\n' +
+'\n' +
+'  <ol>\n' +
+'    <li>Starting with VR: A Beginner\u2019s Guide</li>\n' +
+'    <li>Immersive VR: The Future of Entertainment</li>\n' +
+'    <li>Interactive Design in VR</li>\n' +
+'  </ol>\n'
+  },
+
+  {
+    id: 'links',
+    tab: '4 · Links & images',
+    title: 'Links and images',
+    why: 'The link is the one idea the whole web is built on. The alt text is the one thing beginners always skip.',
+    lead: 'Turn the menu items into links, add one link that opens an outside site in a new tab, and put an image on the page. Write the <code>alt</code> text for someone who cannot see the image: describe what it shows, not the fact that it is a picture.',
+    notice: 'This tool cannot load files from your computer, so any local image src is swapped for a stand-in. In VS Code your own file will appear.',
+    html:
+'<!DOCTYPE html>\n' +
+'<html lang="en">\n' +
+'<head>\n' +
+'  <meta charset="UTF-8">\n' +
+'  <title>Discover VR</title>\n' +
+'</head>\n' +
+'<body>\n' +
+'\n' +
+'  <h1>Discover VR</h1>\n' +
+'  <p>Exploring the endless possibilities of virtual reality</p>\n' +
+'\n' +
+'  <!-- 1. make each of these a link -->\n' +
+'  <ul>\n' +
+'    <li>Main</li>\n' +
+'    <li>VR Insights</li>\n' +
+'    <li>VR News</li>\n' +
+'    <li>Get in Touch</li>\n' +
+'  </ul>\n' +
+'\n' +
+'  <!-- 2. an image with real alt text, e.g. src="images/headset.jpg" -->\n' +
+'\n' +
+'  <!-- 3. a link to an outside site that opens in a new tab -->\n' +
+'\n' +
+'</body>\n' +
+'</html>\n',
+    goals: [
+      { text: 'Four menu items, each wrapped in an <code>&lt;a&gt;</code>',
+        test: function (d) { return d.querySelectorAll('li a[href]').length >= 4; } },
+      { text: 'One link to a full <code>https://</code> address',
+        test: function (d) { return !!d.querySelector('a[href^="https://"], a[href^="http://"]'); } },
+      { text: 'That outside link opens in a new tab',
+        test: function (d) {
+          var a = d.querySelectorAll('a[target="_blank"]');
+          for (var i = 0; i < a.length; i++) {
+            if (/^https?:/i.test(a[i].getAttribute('href') || '')) { return true; }
+          }
+          return false;
+        } },
+      { text: 'An <code>&lt;img&gt;</code> with a <code>src</code> and describing <code>alt</code> text',
+        test: function (d) {
+          var im = d.querySelectorAll('img');
+          for (var i = 0; i < im.length; i++) {
+            var alt = (im[i].getAttribute('alt') || '').trim();
+            var src = (im[i].getAttribute('src') || '').trim();
+            if (src.length > 3 && alt.split(/\s+/).length >= 2 && !/^(image|picture|photo|img)$/i.test(alt)) { return true; }
+          }
+          return false;
+        } }
+    ],
+    hints: [
+      'The link text goes between the tags; the address goes in the attribute: <code>&lt;a href="…"&gt;text&lt;/a&gt;</code>.',
+      '<code>img</code> is a void element — it has no closing tag, and everything it needs lives in its attributes.'
+    ],
+    answer:
+'  <ul>\n' +
+'    <li><a href="index.html">Main</a></li>\n' +
+'    <li><a href="insights.html">VR Insights</a></li>\n' +
+'    <li><a href="news.html">VR News</a></li>\n' +
+'    <li><a href="contact.html">Get in Touch</a></li>\n' +
+'  </ul>\n' +
+'\n' +
+'  <img src="images/headset.jpg" alt="A student wearing a VR headset in a lab">\n' +
+'\n' +
+'  <a href="https://developer.mozilla.org" target="_blank">Look it up on MDN</a>\n'
+  },
+
+  {
+    id: 'semantic',
+    tab: '5 · Structure',
+    title: 'Give the page a shape',
+    why: 'A page built only from div elements works, and tells nobody anything. Semantic tags name the parts.',
+    lead: 'Wrap what you already have in the regions a reader would name out loud: a banner at the top, the navigation inside it, the main content, an article for each story, and a footer. The page will look almost identical. That is the point — this is structure, not decoration.',
+    notice: 'Same page, better bones. Turn on a screen reader some time and hear the difference these tags make.',
+    html:
+'<!DOCTYPE html>\n' +
+'<html lang="en">\n' +
+'<head>\n' +
+'  <meta charset="UTF-8">\n' +
+'  <title>Discover VR</title>\n' +
+'</head>\n' +
+'<body>\n' +
+'\n' +
+'  <!-- wrap the title + menu in a header, with the ul inside a nav -->\n' +
+'  <h1>Discover VR</h1>\n' +
+'  <p>Exploring the endless possibilities of virtual reality</p>\n' +
+'  <ul>\n' +
+'    <li><a href="index.html">Main</a></li>\n' +
+'    <li><a href="news.html">VR News</a></li>\n' +
+'  </ul>\n' +
+'\n' +
+'  <!-- wrap the two stories in main > section, one article each -->\n' +
+'  <h2>VR News and Articles</h2>\n' +
+'\n' +
+'  <h3>VR Transforming the Classroom Experience</h3>\n' +
+'  <p>Universities are replacing field trips with headsets.</p>\n' +
+'\n' +
+'  <h3>Real-World Applications of VR in Engineering</h3>\n' +
+'  <p>Design reviews now happen at full scale.</p>\n' +
+'\n' +
+'  <!-- add a footer with a copyright line -->\n' +
+'\n' +
+'</body>\n' +
+'</html>\n',
+    goals: [
+      { text: 'The <code>&lt;h1&gt;</code> sits inside a <code>&lt;header&gt;</code>',
+        test: function (d) { return !!d.querySelector('header h1'); } },
+      { text: 'The menu list sits inside a <code>&lt;nav&gt;</code>',
+        test: function (d) { return !!d.querySelector('nav ul li a'); } },
+      { text: 'A <code>&lt;main&gt;</code> holding a <code>&lt;section&gt;</code>',
+        test: function (d) { return d.querySelectorAll('main').length === 1 && !!d.querySelector('main section'); } },
+      { text: 'Each story is its own <code>&lt;article&gt;</code>',
+        test: function (d) {
+          var arts = d.querySelectorAll('article');
+          if (arts.length < 2) { return false; }
+          for (var i = 0; i < arts.length; i++) {
+            if (!arts[i].querySelector('h1,h2,h3,h4') || !arts[i].querySelector('p')) { return false; }
+          }
+          return true;
+        } },
+      { text: 'A <code>&lt;footer&gt;</code> with a copyright line',
+        test: function (d) {
+          var f = d.querySelectorAll('footer');
+          for (var i = 0; i < f.length; i++) {
+            if (/\u00a9|copyright/i.test(f[i].textContent)) { return true; }
+          }
+          return false;
+        } }
+    ],
+    hints: [
+      'Only one <code>&lt;main&gt;</code> per page, and the header and footer stay outside it.',
+      'Write the copyright symbol as <code>&amp;copy;</code>.'
+    ],
+    answer:
+'<body>\n' +
+'  <header>\n' +
+'    <h1>Discover VR</h1>\n' +
+'    <p>Exploring the endless possibilities of virtual reality</p>\n' +
+'    <nav>\n' +
+'      <ul>\n' +
+'        <li><a href="index.html">Main</a></li>\n' +
+'        <li><a href="news.html">VR News</a></li>\n' +
+'      </ul>\n' +
+'    </nav>\n' +
+'  </header>\n' +
+'\n' +
+'  <main>\n' +
+'    <section>\n' +
+'      <h2>VR News and Articles</h2>\n' +
+'\n' +
+'      <article>\n' +
+'        <h3>VR Transforming the Classroom Experience</h3>\n' +
+'        <p>Universities are replacing field trips with headsets.</p>\n' +
+'      </article>\n' +
+'\n' +
+'      <article>\n' +
+'        <h3>Real-World Applications of VR in Engineering</h3>\n' +
+'        <p>Design reviews now happen at full scale.</p>\n' +
+'      </article>\n' +
+'    </section>\n' +
+'  </main>\n' +
+'\n' +
+'  <footer>\n' +
+'    <p>&copy; 2026 Discover VR</p>\n' +
+'  </footer>\n' +
+'</body>\n'
+  },
+
+  {
+    id: 'css',
+    tab: '6 · CSS',
+    title: 'Now make it yours',
+    why: 'Same HTML, any look you want. This is the moment the course usually clicks.',
+    css: true,
+    lead: 'Switch to the CSS tab and write rules. A rule is a selector, then a pair of curly braces, then <code>property: value;</code> lines inside. Style the page by element name, and style the one box you gave a class to by writing a dot in front of the class name.',
+    notice: 'In the preview the stylesheet is pasted in for you. In your own project folder the link element in the head is what connects the two files.',
+    html:
+'<!DOCTYPE html>\n' +
+'<html lang="en">\n' +
+'<head>\n' +
+'  <meta charset="UTF-8">\n' +
+'  <title>My Profile Card</title>\n' +
+'  <link rel="stylesheet" href="style.css">\n' +
+'</head>\n' +
+'<body>\n' +
+'\n' +
+'  <div class="card">\n' +
+'    <img src="images/me.jpg" alt="A portrait of the page author">\n' +
+'    <h1>Your Name</h1>\n' +
+'    <h2>Student, <a href="https://example.com">Your Program</a></h2>\n' +
+'    <ul>\n' +
+'      <li>Lives in: your city</li>\n' +
+'      <li>Learning: HTML, CSS, JavaScript</li>\n' +
+'      <li>Outside class: your thing</li>\n' +
+'    </ul>\n' +
+'  </div>\n' +
+'\n' +
+'</body>\n' +
+'</html>\n',
+    cssStart:
+'/* One rule = selector { property: value; } */\n' +
+'\n' +
+'body {\n' +
+'\n' +
+'}\n' +
+'\n' +
+'/* .card selects the element with class="card" */\n' +
+'\n',
+    goals: [
+      { text: '<code>body</code> has a <code>background-color</code> and a <code>font-family</code>',
+        test: function (d, r) { return hasDecl(r, 'body', 'background-color') && hasDecl(r, 'body', 'font-family'); } },
+      { text: 'The <code>.card</code> class is styled, not the div tag',
+        test: function (d, r) { return hasDecl(r, '.card', null); } },
+      { text: 'The <code>img</code> has a width and rounded corners',
+        test: function (d, r) { return hasDecl(r, 'img', 'width') && hasDecl(r, 'img', 'border-radius'); } },
+      { text: 'Links are a colour you chose',
+        test: function (d, r) { return hasDecl(r, 'a', 'color'); } },
+      { text: 'Something on the card is spaced with <code>padding</code> or <code>margin</code>',
+        test: function (d, r) {
+          return hasDecl(r, '.card', 'padding') || hasDecl(r, '.card', 'margin') ||
+                 hasDecl(r, 'li', 'margin-left') || hasDecl(r, 'body', 'margin');
+        } }
+    ],
+    hints: [
+      'Every declaration ends in a semicolon. A missing one silently kills the rule after it.',
+      'Try <code>border-radius: 50%;</code> on the image and watch it turn into a circle.'
+    ],
+    answer:
+'body {\n' +
+'  background-color: darkslategray;\n' +
+'  color: white;\n' +
+'  font-family: Arial, Helvetica, sans-serif;\n' +
+'  margin: 40px;\n' +
+'}\n' +
+'\n' +
+'.card {\n' +
+'  max-width: 460px;\n' +
+'  padding: 24px;\n' +
+'  background-color: #2f4f4f;\n' +
+'}\n' +
+'\n' +
+'img {\n' +
+'  width: 220px;\n' +
+'  border: 5px solid white;\n' +
+'  border-radius: 50%;\n' +
+'}\n' +
+'\n' +
+'a {\n' +
+'  color: gold;\n' +
+'}\n' +
+'\n' +
+'li {\n' +
+'  margin-left: 20px;\n' +
+'  line-height: 200%;\n' +
+'}\n'
+  }
+];
+
+/* ------------------------------------------------------------------ *
+ *  Small helpers used by the goal tests
+ * ------------------------------------------------------------------ */
+function anyText(nodes, min) {
+  for (var i = 0; i < nodes.length; i++) {
+    if (nodes[i].textContent.trim().length >= min) { return true; }
+  }
+  return false;
+}
+function directChildren(el, tag) {
+  var out = [], k = el.children;
+  for (var i = 0; i < k.length; i++) { if (k[i].tagName === tag) { out.push(k[i]); } }
+  return out;
+}
+function hasDecl(rules, selector, prop) {
+  for (var i = 0; i < rules.length; i++) {
+    if (rules[i].sels.indexOf(selector) !== -1) {
+      if (!prop) {
+        for (var p in rules[i].decls) { if (rules[i].decls.hasOwnProperty(p)) { return true; } }
+      } else if (rules[i].decls.hasOwnProperty(prop)) {
+        return true;
+      }
+    }
+  }
+  return false;
+}
+function parseCss(text) {
+  var clean = String(text || '').replace(/\/\*[\s\S]*?\*\//g, '');
+  var rules = [], re = /([^{}]+)\{([^{}]*)\}/g, m;
+  while ((m = re.exec(clean)) !== null) {
+    var sels = m[1].split(',').map(function (s) { return s.trim().toLowerCase(); }).filter(Boolean);
+    var decls = {};
+    m[2].split(';').forEach(function (d) {
+      var i = d.indexOf(':');
+      if (i > 0 && d.slice(i + 1).trim().length) {
+        decls[d.slice(0, i).trim().toLowerCase()] = d.slice(i + 1).trim();
+      }
+    });
+    rules.push({ sels: sels, decls: decls });
+  }
+  return rules;
+}
+
+/* ------------------------------------------------------------------ *
+ *  State
+ * ------------------------------------------------------------------ */
+var state = { index: 0, html: {}, css: {}, done: {}, pane: 'html', revealed: {} };
+LEVELS.forEach(function (lv) {
+  if (lv.kind === 'intro') { return; }
+  state.html[lv.id] = lv.html;
+  state.css[lv.id] = lv.cssStart || '';
+  state.done[lv.id] = false;
+  state.revealed[lv.id] = 0;
+});
+
+var track = document.getElementById('track');
+var shell = document.getElementById('shell');
+
+function drawTrack() {
+  track.innerHTML = '';
+  LEVELS.forEach(function (lv, i) {
+    var b = document.createElement('button');
+    b.className = 'step' + (lv.kind !== 'intro' && state.done[lv.id] ? ' done' : '');
+    b.setAttribute('aria-current', i === state.index ? 'true' : 'false');
+    var pip = document.createElement('span');
+    pip.className = 'pip';
+    pip.textContent = lv.kind === 'intro' ? '\u2022' : (state.done[lv.id] ? '\u2713' : String(i));
+    b.appendChild(pip);
+    b.appendChild(document.createTextNode(lv.kind === 'intro' ? lv.tab : lv.tab.replace(/^\d+ · /, '')));
+    b.addEventListener('click', function () { go(i); });
+    track.appendChild(b);
+  });
+}
+
+function go(i) {
+  saveEditors();
+  state.index = i;
+  state.pane = 'html';
+  drawTrack();
+  render();
+}
+
+function saveEditors() {
+  var lv = LEVELS[state.index];
+  if (!lv || lv.kind === 'intro') { return; }
+  var h = document.getElementById('htmlEditor');
+  var c = document.getElementById('cssEditor');
+  if (h) { state.html[lv.id] = h.value; }
+  if (c) { state.css[lv.id] = c.value; }
+}
+
+/* ------------------------------------------------------------------ *
+ *  Rendering
+ * ------------------------------------------------------------------ */
+function render() {
+  var lv = LEVELS[state.index];
+  shell.innerHTML = '';
+  if (lv.kind === 'intro') { renderIntro(); return; }
+  renderChallenge(lv);
+}
+
+function renderIntro() {
+  var pane = document.createElement('section');
+  pane.className = 'pane intro';
+  pane.innerHTML =
+    '<div class="body"><div class="intro-grid"><div>' +
+      '<h3>An HTML element is a container with a label on each end</h3>' +
+      '<p>Click each part of the element below to find out what it is called. You will use these three words all term.</p>' +
+      '<div class="anatomy">' +
+        '<div class="tagline">' +
+          '<button class="part" data-part="open">&lt;h1&gt;</button>' +
+          '<button class="part" data-part="content">Hello</button>' +
+          '<button class="part" data-part="close">&lt;/h1&gt;</button>' +
+        '</div>' +
+        '<div class="partcaption" id="cap" role="status">' +
+          '<strong>Pick a part</strong><span>Three clicks and you have the whole vocabulary.</span>' +
+        '</div>' +
+      '</div>' +
+      '<p>If it helps: the opening tag is the top bun, the content is the filling, the closing tag is the bottom bun. ' +
+      'Take away a bun and the whole sandwich falls apart — which is exactly what a missing closing tag does to a page.</p>' +
+      '<div class="burger" aria-hidden="true">' +
+        '<div class="layer bun">&lt;h1&gt; opening tag</div>' +
+        '<div class="layer fill">Hello &mdash; the content</div>' +
+        '<div class="layer bun">&lt;/h1&gt; closing tag</div>' +
+      '</div>' +
+    '</div><div>' +
+      '<h3>How to use this tool</h3>' +
+      '<ul class="checklist">' +
+        '<li>Six challenges across the top. Work left to right; <b>the tick fills in on its own</b> when the page meets every goal.</li>' +
+        '<li>Type in the dark pane, watch the white pane. There is no run button and nothing to install.</li>' +
+        '<li><b>Stuck for more than two minutes?</b> Open a hint. Stuck after that, reveal one possible answer — then close it and retype it yourself.</li>' +
+        '<li>Your work lives in this tab only. <b>Use Save page</b> at the end of each challenge and keep the files in one folder.</li>' +
+        '<li>Press <span class="kbd">Tab</span> inside the editor to indent. Indenting is not decoration; it is how you see your own mistakes.</li>' +
+      '</ul>' +
+      '<p style="margin-top:18px">Ready? Open challenge 1.</p>' +
+      '<button class="act solid" id="startBtn">Open challenge 1</button>' +
+    '</div></div></div>';
+  shell.appendChild(pane);
+
+  var caps = {
+    open: ['Opening tag', 'Names the element and says "the content starts here". Anything in quotes inside it is an attribute — extra settings for this element.'],
+    content: ['Content', 'What the reader actually sees. It can be text, or other elements nested inside — that nesting is what builds a page.'],
+    close: ['Closing tag', 'The same name with a forward slash. A few elements, like img and br, hold nothing and so have no closing tag at all.']
+  };
+  var cap = pane.querySelector('#cap');
+  var parts = pane.querySelectorAll('.part');
+  Array.prototype.forEach.call(parts, function (p) {
+    p.addEventListener('click', function () {
+      Array.prototype.forEach.call(parts, function (q) { q.setAttribute('aria-pressed', q === p ? 'true' : 'false'); });
+      var c = caps[p.getAttribute('data-part')];
+      cap.innerHTML = '<strong>' + c[0] + '</strong><span>' + c[1] + '</span>';
+    });
+  });
+  pane.querySelector('#startBtn').addEventListener('click', function () { go(1); });
+}
+
+function renderChallenge(lv) {
+  /* ---- brief ---- */
+  var brief = document.createElement('section');
+  brief.className = 'pane';
+  brief.innerHTML =
+    '<h2>The task</h2>' +
+    '<div class="body brief">' +
+      '<h3>' + lv.title + '</h3>' +
+      '<p class="why">' + lv.why + '</p>' +
+      '<div class="stamp" id="stamp"><strong>Done.</strong> Save your page, then move to the next challenge.</div>' +
+      '<p class="lead">' + lv.lead + '</p>' +
+      '<ul class="goals" id="goals"></ul>' +
+      '<div class="row">' +
+        '<button class="act" id="hintBtn">Show a hint</button>' +
+        '<button class="act" id="ansBtn">Reveal an answer</button>' +
+        '<button class="act" id="resetBtn">Start over</button>' +
+      '</div>' +
+      '<div class="helpbox" id="helpbox"></div>' +
+    '</div>';
+
+  /* ---- editor ---- */
+  var ed = document.createElement('section');
+  ed.className = 'pane editorpane';
+  var tabs = lv.css
+    ? '<div class="tabs"><button class="tab" data-pane="html" aria-selected="true">index.html</button>' +
+      '<button class="tab" data-pane="css" aria-selected="false">style.css</button></div>'
+    : '<span>index.html</span>';
+  ed.innerHTML =
+    '<h2>' + tabs + '<span class="spacer"></span>' +
+      '<button class="act mini" id="saveHtml">Save page</button>' +
+      (lv.css ? '<button class="act mini" id="saveCss">Save stylesheet</button>' : '') +
+    '</h2>' +
+    '<textarea class="editor" id="htmlEditor" spellcheck="false" aria-label="HTML editor"></textarea>' +
+    (lv.css ? '<textarea class="editor" id="cssEditor" spellcheck="false" aria-label="CSS editor" hidden></textarea>' : '');
+
+  /* ---- preview ---- */
+  var pv = document.createElement('section');
+  pv.className = 'pane previewpane';
+  pv.innerHTML =
+    '<h2>What the browser shows<span class="spacer"></span>' +
+      '<button class="act mini" id="popBtn">Open in a new tab</button></h2>' +
+    '<iframe class="preview" id="preview" title="Live preview"></iframe>' +
+    '<p class="notice">' + lv.notice + '</p>';
+
+  shell.appendChild(brief);
+  shell.appendChild(ed);
+  shell.appendChild(pv);
+
+  /* ---- goals list ---- */
+  var goalsEl = document.getElementById('goals');
+  lv.goals.forEach(function (g, i) {
+    var li = document.createElement('li');
+    li.id = 'goal' + i;
+    li.innerHTML = '<span class="box">\u2713</span><span>' + g.text + '</span>';
+    goalsEl.appendChild(li);
+  });
+
+  /* ---- wire up ---- */
+  var htmlEd = document.getElementById('htmlEditor');
+  var cssEd = document.getElementById('cssEditor');
+  htmlEd.value = state.html[lv.id];
+  if (cssEd) { cssEd.value = state.css[lv.id]; }
+
+  [htmlEd, cssEd].forEach(function (t) {
+    if (!t) { return; }
+    t.addEventListener('input', schedule);
+    t.addEventListener('keydown', function (e) {
+      if (e.key === 'Tab') {
+        e.preventDefault();
+        var s = t.selectionStart, en = t.selectionEnd;
+        t.value = t.value.slice(0, s) + '  ' + t.value.slice(en);
+        t.selectionStart = t.selectionEnd = s + 2;
+        schedule();
+      }
+    });
+  });
+
+  if (lv.css) {
+    var tabBtns = ed.querySelectorAll('.tab');
+    Array.prototype.forEach.call(tabBtns, function (b) {
+      b.addEventListener('click', function () {
+        state.pane = b.getAttribute('data-pane');
+        Array.prototype.forEach.call(tabBtns, function (q) {
+          q.setAttribute('aria-selected', q === b ? 'true' : 'false');
+        });
+        htmlEd.hidden = state.pane !== 'html';
+        cssEd.hidden = state.pane !== 'css';
+        (state.pane === 'html' ? htmlEd : cssEd).focus();
+      });
+    });
+  }
+
+  document.getElementById('hintBtn').addEventListener('click', function () {
+    state.revealed[lv.id] = Math.min((state.revealed[lv.id] || 0) + 1, lv.hints.length);
+    drawHelp(lv, false);
+  });
+  document.getElementById('ansBtn').addEventListener('click', function () { drawHelp(lv, true); });
+  document.getElementById('resetBtn').addEventListener('click', function () {
+    htmlEd.value = lv.html;
+    if (cssEd) { cssEd.value = lv.cssStart || ''; }
+    schedule();
+  });
+  document.getElementById('saveHtml').addEventListener('click', function () {
+    download('index.html', htmlEd.value, 'text/html');
+  });
+  if (lv.css) {
+    document.getElementById('saveCss').addEventListener('click', function () {
+      download('style.css', cssEd.value, 'text/css');
+    });
+  }
+  document.getElementById('popBtn').addEventListener('click', function () {
+    var w = window.open('', '_blank');
+    if (w) { w.document.open(); w.document.write(buildPreview(htmlEd.value, cssEd ? cssEd.value : '')); w.document.close(); }
+  });
+
+  drawHelp(lv, false);
+  update();
+}
+
+function drawHelp(lv, showAnswer) {
+  var box = document.getElementById('helpbox');
+  if (!box) { return; }
+  var html = '';
+  for (var i = 0; i < (state.revealed[lv.id] || 0); i++) {
+    html += '<div class="hint">' + lv.hints[i] + '</div>';
+  }
+  if (showAnswer) {
+    html += '<pre class="answer">' + escapeHtml(lv.answer) + '</pre>';
+    html += '<p style="font-size:13px;color:var(--ink-soft);margin:0">Close this and type it out yourself &mdash; reading code and writing code are different skills.</p>';
+  }
+  box.innerHTML = html;
+  if (showAnswer) { box.scrollIntoView({ block: 'nearest' }); }
+}
+
+function escapeHtml(s) {
+  return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+}
+
+/* ------------------------------------------------------------------ *
+ *  Preview + checking
+ * ------------------------------------------------------------------ */
+var timer = null;
+function schedule() {
+  if (timer) { clearTimeout(timer); }
+  timer = setTimeout(update, 300);
+}
+
+function buildPreview(html, css) {
+  var out = String(html);
+  out = out.replace(/(<img\b[^>]*?\bsrc\s*=\s*)(["'])([\s\S]*?)\2/gi, function (m, head, q, src) {
+    if (/^(https?:|data:)/i.test(src.trim())) { return m; }
+    return head + q + PLACEHOLDER + q;
+  });
+  if (css && css.trim()) {
+    var style = '<style>\n' + css + '\n</style>';
+    if (/<link\b[^>]*stylesheet[^>]*>/i.test(out)) {
+      out = out.replace(/<link\b[^>]*stylesheet[^>]*>/i, style);
+    } else if (/<\/head>/i.test(out)) {
+      out = out.replace(/<\/head>/i, style + '\n</head>');
+    } else {
+      out = style + out;
+    }
+  }
+  return out;
+}
+
+function update() {
+  var lv = LEVELS[state.index];
+  if (!lv || lv.kind === 'intro') { return; }
+  var htmlEd = document.getElementById('htmlEditor');
+  var cssEd = document.getElementById('cssEditor');
+  if (!htmlEd) { return; }
+
+  var code = htmlEd.value;
+  var cssText = cssEd ? cssEd.value : '';
+  state.html[lv.id] = code;
+  state.css[lv.id] = cssText;
+
+  var frame = document.getElementById('preview');
+  if (frame) { frame.srcdoc = buildPreview(code, cssText); }
+
+  var doc = new DOMParser().parseFromString(code, 'text/html');
+  var rules = parseCss(cssText);
+
+  var all = true;
+  lv.goals.forEach(function (g, i) {
+    var ok = false;
+    try { ok = !!g.test(doc, rules); } catch (e) { ok = false; }
+    var li = document.getElementById('goal' + i);
+    if (li) { li.className = ok ? 'hit' : ''; }
+    if (!ok) { all = false; }
+  });
+
+  var stamp = document.getElementById('stamp');
+  if (stamp) { stamp.className = all ? 'stamp show' : 'stamp'; }
+  if (state.done[lv.id] !== all) {
+    state.done[lv.id] = all;
+    drawTrack();
+  }
+}
+
+function download(name, text, type) {
+  var blob = new Blob([text], { type: type + ';charset=utf-8' });
+  var url = URL.createObjectURL(blob);
+  var a = document.createElement('a');
+  a.href = url;
+  a.download = name;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  setTimeout(function () { URL.revokeObjectURL(url); }, 2000);
+}
+
+/* ------------------------------------------------------------------ *
+ *  Editor text size (for projecting)
+ * ------------------------------------------------------------------ */
+var fontSize = 14;
+function setFont(n) {
+  fontSize = Math.max(11, Math.min(26, n));
+  document.documentElement.style.setProperty('--edit-size', fontSize + 'px');
+}
+document.getElementById('fontUp').addEventListener('click', function () { setFont(fontSize + 2); });
+document.getElementById('fontDown').addEventListener('click', function () { setFont(fontSize - 2); });
+
+drawTrack();
+render();
+</script>
+</body>
+</html>

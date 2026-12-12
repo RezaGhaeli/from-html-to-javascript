@@ -1,0 +1,11 @@
+/* Trailhead Dice Board: finished, no changes needed */
+body { font-family: Arial, sans-serif; text-align: center; background: #fbf7f1; color: #2b2b2b; }
+h1 { color: #3b261a; }
+#today { color: #96603a; }
+.board { display: flex; justify-content: center; gap: 24px; margin: 20px 0; }
+.board img { width: 110px; }
+button { padding: 10px 24px; font-size: 17px; color: #fff; background: #96603a; border: none; border-radius: 6px; cursor: pointer; }
+#total { font-size: 20px; }
+#result { font-size: 20px; font-weight: bold; }
+.won { color: #00796b; }
+.lost { color: #c0392b; }

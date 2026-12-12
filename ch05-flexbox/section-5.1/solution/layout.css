@@ -1,0 +1,149 @@
+@charset "utf-8";
+
+/*
+   Case Study 4: Building Flexible Layouts with CSS Flexbox
+   Trailhead Coffee Roasters — Coffee Classes
+
+   Every flexbox rule you write today goes in this file.
+
+   Author: [Student Name]
+   Date:   [Date]
+
+   Filename: layout_solution.css (answer key)
+*/
+
+/* ---------- Navigation bar (Stage 1) ---------- */
+nav ul {
+   display: flex;
+   gap: 4px;                    /* space between the links */
+}
+
+/* ---------- Push "Book a Seat" to the right (Stage 2) ---------- */
+nav .cta {
+   margin-left: auto;           /* the auto margin eats all the free space */
+}
+
+/* ---------- Header: logo + tagline (Stage 2) ---------- */
+header {
+   display: flex;
+   justify-content: space-between;   /* main axis: push them apart */
+   align-items: center;              /* cross axis: line up the middles */
+}
+
+/* ---------- Hero: perfect centering (Stage 3) ---------- */
+.hero {
+   display: flex;
+   justify-content: center;     /* center on the main axis (horizontal) */
+   align-items: center;         /* center on the cross axis (vertical)  */
+}
+
+.hero-text {
+   display: flex;
+   flex-direction: column;      /* main axis now runs top to bottom */
+   align-items: center;         /* cross axis is now horizontal */
+   text-align: center;
+}
+
+/* ---------- Class cards (Stages 4-6) ---------- */
+.class-list {
+   display: flex;
+   flex-wrap: wrap;             /* allow a second (third...) line */
+   gap: 20px;
+}
+
+.class-card {
+   flex: 1 1 260px;             /* grow | shrink | basis */
+   display: flex;               /* the card is ALSO a flex container */
+   flex-direction: column;
+}
+
+.class-card .btn {
+   margin-top: auto;            /* push the button to the bottom */
+   align-self: flex-start;      /* do not stretch across the card */
+}
+
+.meta {
+   display: flex;
+   justify-content: space-between;   /* length left, price right */
+   align-items: baseline;            /* line up the text baselines */
+}
+
+.popular {
+   order: -1;                   /* show it first; HTML order unchanged */
+}
+
+/* ---------- Footer columns (Stage 4) ---------- */
+.footer-cols {
+   display: flex;
+   flex-wrap: wrap;
+   justify-content: space-between;
+   gap: 20px;
+}
+
+/* ---------- Page columns: schedule + classes (Stage 5) ---------- */
+.columns {
+   display: flex;
+   flex-wrap: wrap;
+}
+
+.schedule {
+   flex: 1 1 220px;             /* 1 share of the free space */
+}
+
+main {
+   flex: 3 1 480px;             /* 3 shares of the free space */
+}
+
+/* ---------- Photo strip (Stage 5) ---------- */
+.photos {
+   display: flex;
+   flex-wrap: wrap;
+   gap: 8px;
+}
+
+.photos img {
+   flex: 1 1 130px;             /* start at 130px, then share the rest */
+   min-width: 0;                /* allow shrinking below the natural width */
+}
+
+/* ---------- Tablet: 760px and narrower (Stage 7) ---------- */
+@media (max-width: 760px) {
+
+   header {
+      flex-direction: column;   /* logo above tagline */
+      gap: 6px;
+   }
+
+   nav ul {
+      flex-wrap: wrap;          /* links may use two lines */
+      justify-content: center;
+   }
+
+   nav .cta {
+      margin-left: 0;           /* stop pushing it to the right */
+   }
+
+}
+
+/* ---------- Phone: 560px and narrower (Stage 7) ---------- */
+@media (max-width: 560px) {
+
+   nav ul {
+      flex-direction: column;   /* one link per line */
+      text-align: center;
+   }
+
+   .schedule {
+      order: 1;                 /* move the schedule below the classes */
+   }
+
+   .hero-text h1 {
+      font-size: 1.5em;
+   }
+
+   .footer-cols {
+      flex-direction: column;
+      gap: 0;
+   }
+
+}

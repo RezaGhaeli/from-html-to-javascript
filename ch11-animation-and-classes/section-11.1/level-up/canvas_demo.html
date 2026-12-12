@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Bean Pop on a Canvas</title>
+  <style>
+    body { font-family: Arial, Helvetica, sans-serif; text-align: center; background-color: #fbf7f1; }
+    canvas { border: 3px solid #96603a; border-radius: 12px; background-color: #efe4d3; }
+  </style>
+</head>
+<body>
+  <h1>Bean Pop on a Canvas</h1>
+  <canvas id="board" width="600" height="360"></canvas>
+  <p>Popped: <span id="score">0</span></p>
+  <script>
+    const canvas = document.getElementById("board");
+    const ctx = canvas.getContext("2d");
+    const scoreText = document.getElementById("score");
+
+    const beanPicture = new Image();
+    beanPicture.src = "images/bean.png";
+
+    let x = 100;
+    let y = 80;
+    let speedX = 3;
+    let speedY = 2;
+    let score = 0;
+    const size = 50;
+
+    function draw() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      x = x + speedX;
+      y = y + speedY;
+      if (x < 0 || x > canvas.width - size) {
+        speedX = -speedX;
+      }
+      if (y < 0 || y > canvas.height - size) {
+        speedY = -speedY;
+      }
+
+      ctx.drawImage(beanPicture, x, y, size, size);
+      ctx.fillStyle = "#3b261a";
+      ctx.font = "20px Arial";
+      ctx.fillText("Click the bean!", 12, 28);
+      requestAnimationFrame(draw);
+    }
+
+    function handleClick(event) {
+      const hitX = event.offsetX >= x && event.offsetX <= x + size;
+      const hitY = event.offsetY >= y && event.offsetY <= y + size;
+      if (hitX && hitY) {
+        score = score + 1;
+        scoreText.textContent = score;
+        x = Math.random() * (canvas.width - size);
+        y = Math.random() * (canvas.height - size);
+      }
+    }
+
+    canvas.addEventListener("click", handleClick);
+    draw();
+  </script>
+</body>
+</html>

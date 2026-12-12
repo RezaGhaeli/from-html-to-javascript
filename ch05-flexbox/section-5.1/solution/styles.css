@@ -1,0 +1,264 @@
+@charset "utf-8";
+
+/*
+   Case Study 4: Building Flexible Layouts with CSS Flexbox
+   Trailhead Coffee Roasters — Coffee Classes
+
+   Colors, fonts, and spacing. This file is GIVEN — do not edit it.
+   Every layout rule you write today goes in layout.css.
+
+   Filename: styles.css
+*/
+
+/* ---------- Reset ---------- */
+* {
+   margin: 0;
+   padding: 0;
+   box-sizing: border-box;
+}
+
+img {
+   display: block;
+   max-width: 100%;
+}
+
+/* ---------- Page ---------- */
+body {
+   font-family: Verdana, Geneva, sans-serif;
+   font-size: 15px;
+   color: rgb(74, 60, 50);
+   background-color: hsl(28, 40%, 68%);
+   line-height: 1.5em;
+}
+
+.page {
+   width: 94%;
+   max-width: 1100px;
+   margin: 0 auto;              /* centered, fluid page from Case Study 2 */
+   background-color: rgb(250, 245, 238);
+}
+
+h1, h2, h3 {
+   font-family: "Trebuchet MS", Verdana, sans-serif;
+   color: rgb(59, 38, 26);
+   line-height: 1.2em;
+}
+
+h2 {
+   font-size: 1.4em;
+   margin-bottom: 12px;
+}
+
+h3 {
+   font-size: 1.1em;
+   margin: 10px 0 4px;
+}
+
+/* ---------- Buttons ---------- */
+.btn {
+   background-color: rgb(0, 121, 107);
+   color: white;
+   text-decoration: none;
+   font-weight: bold;
+   font-size: 0.9em;
+   text-align: center;
+   padding: 8px 16px;
+   border-radius: 4px;
+}
+
+.btn:hover {
+   background-color: rgb(0, 90, 80);
+}
+
+/* ---------- Header ---------- */
+header {
+   background-color: rgb(59, 38, 26);
+   padding: 14px 24px;
+}
+
+header .logo {
+   width: 300px;
+}
+
+header .tagline {
+   color: rgb(222, 184, 135);
+   font-style: italic;
+}
+
+/* ---------- Navigation ---------- */
+nav {
+   background-color: rgb(150, 96, 58);
+   padding: 0 12px;
+}
+
+nav ul {
+   list-style-type: none;
+}
+
+nav a {
+   display: block;
+   padding: 10px 16px;
+   color: rgb(250, 245, 238);
+   text-decoration: none;
+   font-weight: bold;
+}
+
+nav a:hover,
+nav a#currentPage {
+   background-color: rgb(59, 38, 26);
+}
+
+nav .cta a {
+   background-color: rgb(0, 121, 107);
+}
+
+/* ---------- Hero banner ---------- */
+.hero {
+   background: linear-gradient(rgba(59, 38, 26, 0.25), rgba(59, 38, 26, 0.25)),
+               url(images/hero.png) center / cover no-repeat;
+   min-height: 340px;
+   padding: 24px;
+}
+
+.hero-text {
+   background-color: rgba(59, 38, 26, 0.88);
+   color: rgb(250, 245, 238);
+   padding: 22px 28px;
+   max-width: 520px;
+   border-radius: 6px;
+}
+
+.hero-text h1 {
+   color: rgb(250, 245, 238);
+   font-size: 2em;
+   margin-bottom: 10px;
+}
+
+.hero-text p {
+   margin-bottom: 16px;
+}
+
+/* ---------- Schedule sidebar ---------- */
+.schedule {
+   background-color: rgb(240, 230, 220);
+   padding: 24px;
+}
+
+.schedule h2 {
+   font-size: 1.15em;
+}
+
+.schedule ol {
+   list-style-type: none;
+   margin-bottom: 20px;
+}
+
+.schedule li {
+   padding: 6px 0;
+   border-bottom: 1px dotted rgb(200, 175, 150);
+   font-size: 0.9em;
+}
+
+.schedule .time {
+   font-weight: bold;
+   color: rgb(150, 96, 58);
+}
+
+.schedule p {
+   font-size: 0.9em;
+   margin-bottom: 10px;
+}
+
+.schedule .note {
+   font-style: italic;
+   color: rgb(52, 120, 120);
+}
+
+/* ---------- Classes ---------- */
+main {
+   padding: 24px;
+}
+
+.intro {
+   margin-bottom: 18px;
+}
+
+.class-card {
+   background-color: white;
+   border: 1px solid rgb(225, 210, 190);
+   border-radius: 6px;
+   padding: 12px;
+}
+
+.class-card img {
+   width: 100%;
+   aspect-ratio: 3 / 2;
+   object-fit: cover;
+   border-radius: 4px;
+}
+
+.class-card p {
+   font-size: 0.85em;
+   margin-bottom: 12px;
+}
+
+.meta {
+   font-size: 0.85em;
+   color: rgb(120, 100, 85);
+   margin-bottom: 6px;
+}
+
+.price {
+   color: rgb(0, 121, 107);
+   font-weight: bold;
+   font-size: 1.15em;
+}
+
+.popular {
+   background-color: rgb(255, 248, 235);
+   border: 2px solid rgb(212, 151, 92);
+}
+
+.badge {
+   background-color: rgb(212, 151, 92);
+   color: white;
+   font-size: 0.65em;
+   font-weight: normal;
+   padding: 2px 6px;
+   border-radius: 3px;
+   white-space: nowrap;
+}
+
+/* ---------- Photo strip ---------- */
+.strip {
+   padding: 0 24px 24px;
+}
+
+.photos img {
+   height: 120px;
+   object-fit: cover;           /* crop to fill the box, never stretch */
+   border-radius: 4px;
+}
+
+/* ---------- Footer ---------- */
+footer {
+   background-color: rgb(59, 38, 26);
+   color: rgb(250, 245, 238);
+   padding: 20px 24px;
+   font-size: 0.9em;
+}
+
+footer h3 {
+   color: rgb(222, 184, 135);
+}
+
+footer a {
+   color: rgb(250, 245, 238);
+}
+
+footer .copyright {
+   text-align: center;
+   border-top: 1px solid rgb(122, 84, 52);
+   padding-top: 10px;
+   margin-top: 10px;
+}

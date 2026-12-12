@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+   <!--
+      Case Study 4: Building Flexible Layouts with CSS Flexbox
+      Trailhead Coffee Roasters — Coffee Classes
+      Author: [Student Name]
+      Date:   [Date]
+
+      Filename: classes.html
+   -->
+   <meta charset="utf-8" />
+   <meta name="viewport" content="width=device-width, initial-scale=1" />
+   <title>Trailhead Coffee Classes</title>
+   <link href="styles.css" rel="stylesheet" />
+   <link href="layout.css" rel="stylesheet" />
+</head>
+
+<body>
+   <div class="page">
+
+      <header>
+         <img class="logo" src="images/logo.png" alt="Trailhead Coffee Roasters" />
+         <p class="tagline">Small-batch coffee, fresh from the trail.</p>
+      </header>
+
+      <nav>
+         <ul>
+            <li><a href="#">Menu</a></li>
+            <li><a href="#">Beans</a></li>
+            <li><a href="#classes" id="currentPage">Classes</a></li>
+            <li><a href="#">Visit</a></li>
+            <li><a href="#">About</a></li>
+            <li class="cta"><a href="#classes">Book a Seat</a></li>
+         </ul>
+      </nav>
+
+      <section class="hero">
+         <div class="hero-text">
+            <h1>Learn to Brew Like a Barista</h1>
+            <p>Hands-on coffee classes in our roastery: small groups, real equipment,
+               and all the coffee you can taste.</p>
+            <a class="btn" href="#classes">See This Month&rsquo;s Classes</a>
+         </div>
+      </section>
+
+      <div class="columns">
+
+         <aside class="schedule">
+            <h2>A Saturday at the Roastery</h2>
+            <ol>
+               <li><span class="time">8:30</span> Doors open and coffee bar</li>
+               <li><span class="time">9:00</span> Home Barista Basics</li>
+               <li><span class="time">10:30</span> Pour-Over Lab</li>
+               <li><span class="time">12:00</span> Lunch break</li>
+               <li><span class="time">1:00</span> Latte Art Workshop</li>
+               <li><span class="time">2:30</span> Cupping 101</li>
+               <li><span class="time">4:00</span> Roastery tour</li>
+            </ol>
+            <h2>Good to Know</h2>
+            <p>Classes are limited to eight people. Every seat comes with a bag of
+               beans to take home.</p>
+            <p class="note">Gift cards for classes are sold at the café counter.</p>
+         </aside>
+
+         <main id="classes">
+            <h2>This Month&rsquo;s Classes</h2>
+            <p class="intro">No experience needed. Pick a class, bring a friend, and leave
+               knowing how to make a better cup at home.</p>
+
+            <div class="class-list">
+               <article class="class-card">
+                  <img src="images/espresso.png" alt="A fresh espresso" />
+                  <h3>Home Barista Basics</h3>
+                  <div class="meta"><span>2 hours</span> <span class="price">$45</span></div>
+                  <p>Grind, dose, tamp, and pull a great shot on a home machine.</p>
+                  <a class="btn" href="#">Book a Seat</a>
+               </article>
+               <article class="class-card">
+                  <img src="images/pourover.png" alt="Pour-over coffee being brewed" />
+                  <h3>Pour-Over Lab</h3>
+                  <div class="meta"><span>90 min</span> <span class="price">$35</span></div>
+                  <p>Compare three drippers side by side and learn how grind size, water
+                     temperature, and pour speed change the taste in your cup. You will
+                     leave with a brew recipe card for your favourite.</p>
+                  <a class="btn" href="#">Book a Seat</a>
+               </article>
+               <article class="class-card popular">
+                  <img src="images/barista.png" alt="Milk being poured into a latte" />
+                  <h3>Latte Art Workshop <span class="badge">Most popular</span></h3>
+                  <div class="meta"><span>2 hours</span> <span class="price">$55</span></div>
+                  <p>Steam silky milk and pour your first heart, tulip, and rosetta.</p>
+                  <a class="btn" href="#">Book a Seat</a>
+               </article>
+               <article class="class-card">
+                  <img src="images/cupping.png" alt="Cupping bowls on a table" />
+                  <h3>Cupping 101</h3>
+                  <div class="meta"><span>1 hour</span> <span class="price">$25</span></div>
+                  <p>Taste coffees the way roasters do: slurp, score, and describe what you
+                     find, from berry to chocolate.</p>
+                  <a class="btn" href="#">Book a Seat</a>
+               </article>
+               <article class="class-card">
+                  <img src="images/roaster.png" alt="Our coffee roaster" />
+                  <h3>Roasting at Home</h3>
+                  <div class="meta"><span>3 hours</span> <span class="price">$70</span></div>
+                  <p>Roast your own batch on our sample roaster.</p>
+                  <a class="btn" href="#">Book a Seat</a>
+               </article>
+               <article class="class-card">
+                  <img src="images/coldbrew.png" alt="A glass of cold brew" />
+                  <h3>Cold Brew &amp; Iced Drinks</h3>
+                  <div class="meta"><span>90 min</span> <span class="price">$35</span></div>
+                  <p>Make cold brew concentrate, flash-chilled coffee, and two summer
+                     drinks from our café menu.</p>
+                  <a class="btn" href="#">Book a Seat</a>
+               </article>
+            </div>
+         </main>
+
+      </div>
+
+      <section class="strip">
+         <h2>From Our Classes</h2>
+         <div class="photos">
+            <img src="images/beans.png" alt="Freshly roasted beans" />
+            <img src="images/maple.png" alt="A maple latte" />
+            <img src="images/bags.png" alt="Bags of Trailhead coffee" />
+            <img src="images/cappuccino.png" alt="A cappuccino" />
+            <img src="images/trail.png" alt="The trail behind the roastery" />
+            <img src="images/chai.png" alt="A chai latte" />
+            <img src="images/loaves.png" alt="Bread from the café" />
+         </div>
+      </section>
+
+      <footer>
+         <div class="footer-cols">
+            <div>
+               <h3>Visit</h3>
+               <p>27 Ridgeline Ave.<br />Portland, OR 97212</p>
+            </div>
+            <div>
+               <h3>Class Hours</h3>
+               <p>Sat: 9 a.m. &ndash; 5 p.m.<br />Sun: 10 a.m. &ndash; 2 p.m.</p>
+            </div>
+            <div>
+               <h3>Questions?</h3>
+               <p><a href="mailto:classes@trailhead.example">classes@trailhead.example</a></p>
+            </div>
+            <div>
+               <h3>Follow</h3>
+               <p><a href="#">Instagram</a><br /><a href="#">Newsletter</a></p>
+            </div>
+         </div>
+         <p class="copyright">Trailhead Coffee Roasters &copy; 2026</p>
+      </footer>
+
+   </div>
+</body>
+</html>

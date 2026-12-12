@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Grand Opening Countdown</title>
+  <link rel="stylesheet" href="../style.css">
+  <style>
+    .card { max-width: 520px; margin: 20px auto; padding: 24px; background: #fff; border: 3px solid #96603a; border-radius: 12px; }
+    .units { display: flex; justify-content: center; gap: 14px; }
+    .unit { width: 90px; padding: 10px 0; background: #3b261a; color: #f4f1ec; border-radius: 8px; }
+    .unit span { display: block; font-size: 34px; font-weight: bold; }
+  </style>
+</head>
+<body>
+  <header>
+    <img src="../images/logo.png" alt="Trailhead Coffee Roasters" class="logo">
+  </header>
+  <main>
+    <div class="card">
+      <h1>Our New Café Opens Soon!</h1>
+      <p id="openingText" class="intro">Grand Opening: Friday, January 15, 2027 at 8:00 a.m.</p>
+      <div class="units">
+        <div class="unit"><span id="days">0</span>days</div>
+        <div class="unit"><span id="hours">0</span>hours</div>
+        <div class="unit"><span id="minutes">0</span>minutes</div>
+        <div class="unit"><span id="seconds">0</span>seconds</div>
+      </div>
+      <p id="message"></p>
+    </div>
+  </main>
+  <script src="countdown.js"></script>
+</body>
+</html>

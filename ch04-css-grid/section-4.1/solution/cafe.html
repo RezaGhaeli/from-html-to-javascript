@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+   <!--
+      Case Study 3: Laying Out a Page with CSS Grid
+      Trailhead Coffee Roasters — Café Menu
+      Author: [Student Name]
+      Date:   [Date]
+
+      Filename: cafe.html
+   -->
+   <meta charset="utf-8" />
+   <meta name="viewport" content="width=device-width, initial-scale=1" />
+   <title>Trailhead Café Menu</title>
+   <link href="styles.css" rel="stylesheet" />
+   <link href="layout.css" rel="stylesheet" />
+</head>
+
+<body>
+   <div class="page">
+
+      <header>
+         <img class="logo" src="images/logo.png" alt="Trailhead Coffee Roasters" />
+         <p class="tagline">Small-batch coffee, fresh from the trail.</p>
+      </header>
+
+      <nav>
+         <ul>
+            <li><a href="#menu">Menu</a></li>
+            <li><a href="#">Beans</a></li>
+            <li><a href="#">Classes</a></li>
+            <li><a href="#">Visit</a></li>
+            <li><a href="#">About</a></li>
+         </ul>
+      </nav>
+
+      <section class="hero">
+         <img src="images/hero.png" alt="A steaming mug in front of the mountains" />
+         <div class="hero-text">
+            <h1>The Café Is Open</h1>
+            <p>Come in off the trail. Every cup is brewed from beans we roasted this week.</p>
+         </div>
+      </section>
+
+      <main id="menu">
+         <h2>Today&rsquo;s Menu</h2>
+         <div class="menu-grid">
+            <article class="item featured">
+               <img src="images/maple.png" alt="Maple Trail Latte" />
+               <h3>Maple Trail Latte <span class="price">$6.25</span></h3>
+               <p>Our fall special: a double shot, steamed oat milk, and a spoon of
+                  real maple syrup. Only until the first snow.</p>
+            </article>
+            <article class="item">
+               <img src="images/espresso.png" alt="Espresso" />
+               <h3>Espresso <span class="price">$3.25</span></h3>
+               <p>A double shot of our Ridgeline blend.</p>
+            </article>
+            <article class="item">
+               <img src="images/cappuccino.png" alt="Cappuccino" />
+               <h3>Cappuccino <span class="price">$4.75</span></h3>
+               <p>Equal parts espresso, milk, and foam.</p>
+            </article>
+            <article class="item">
+               <img src="images/pourover.png" alt="Pour-over coffee" />
+               <h3>Pour-Over <span class="price">$4.50</span></h3>
+               <p>Single-origin, brewed by hand at a 1:16 ratio.</p>
+            </article>
+            <article class="item">
+               <img src="images/coldbrew.png" alt="Cold brew" />
+               <h3>Cold Brew <span class="price">$4.95</span></h3>
+               <p>Steeped for 18 hours. Smooth and strong.</p>
+            </article>
+            <article class="item">
+               <img src="images/chai.png" alt="Chai latte" />
+               <h3>Chai Latte <span class="price">$4.95</span></h3>
+               <p>House-made spice blend with steamed milk.</p>
+            </article>
+            <article class="item">
+               <img src="images/hotchoc.png" alt="Hot chocolate" />
+               <h3>Hot Chocolate <span class="price">$4.25</span></h3>
+               <p>Dark chocolate and toasted marshmallows.</p>
+            </article>
+            <article class="item">
+               <img src="images/bun.png" alt="Cinnamon bun" />
+               <h3>Cinnamon Bun <span class="price">$4.00</span></h3>
+               <p>Baked every morning, best before 10 a.m.</p>
+            </article>
+            <article class="item">
+               <img src="images/muffin.png" alt="Blueberry muffin" />
+               <h3>Blueberry Muffin <span class="price">$3.75</span></h3>
+               <p>Wild berries and a crunchy oat top.</p>
+            </article>
+         </div>
+      </main>
+
+      <aside>
+         <h2>Barista Tip</h2>
+         <p>Ordering a pour-over? Ask us which beans are resting at their peak
+            &mdash; usually 7 to 14 days after roasting.</p>
+         <p class="quote">Weigh everything, taste everything, and never rush a shot.</p>
+         <h2>Café Hours</h2>
+         <ul class="hours">
+            <li>Mon&ndash;Fri: 7 a.m. &ndash; 6 p.m.</li>
+            <li>Sat&ndash;Sun: 8 a.m. &ndash; 5 p.m.</li>
+         </ul>
+      </aside>
+
+      <section class="gallery">
+         <h2>From the Roastery</h2>
+         <img class="tall" src="images/roaster.png" alt="Our coffee roaster" />
+         <img src="images/beans.png" alt="Freshly roasted beans" />
+         <img class="wide" src="images/trail.png" alt="The trail behind the café" />
+         <img src="images/cupping.png" alt="Cupping bowls on the counter" />
+         <img src="images/barista.png" alt="Pouring latte art" />
+         <img src="images/bags.png" alt="Bags of coffee for sale" />
+         <img src="images/loaves.png" alt="Loaves cooling on the rack" />
+      </section>
+
+      <footer>
+         <div>
+            <h3>Visit</h3>
+            <p>27 Ridgeline Ave.<br />Portland, OR 97213</p>
+         </div>
+         <div>
+            <h3>Shop</h3>
+            <p><a href="#">Beans</a><br /><a href="#">Gear</a></p>
+         </div>
+         <div>
+            <h3>Learn</h3>
+            <p><a href="#">Classes</a><br /><a href="#">Brew Guide</a></p>
+         </div>
+         <div>
+            <h3>Follow</h3>
+            <p><a href="#">Instagram</a><br /><a href="#">Newsletter</a></p>
+         </div>
+         <p class="copyright">Trailhead Coffee Roasters &copy; 2026</p>
+      </footer>
+
+   </div>
+</body>
+</html>

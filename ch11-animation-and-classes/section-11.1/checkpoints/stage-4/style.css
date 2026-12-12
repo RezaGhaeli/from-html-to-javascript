@@ -1,0 +1,149 @@
+/* Bean Pop
+   This file is finished. You do not need to change it.
+   JavaScript switches the classes marked "JS" on and off. */
+
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  background-color: #fbf7f1;
+  color: #2b2b2b;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 24px;
+  background-color: #3b261a;
+}
+
+.logo {
+  height: 44px;
+}
+
+.best-total {
+  margin: 0;
+  color: #f4f1ec;
+  font-size: 15px;
+}
+
+main {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 12px 20px 28px;
+  text-align: center;
+}
+
+h1 {
+  color: #3b261a;
+  margin-bottom: 4px;
+}
+
+.intro {
+  margin-top: 0;
+  color: #6b5a4e;
+}
+
+/* ---------- score and time ---------- */
+.scoreboard {
+  display: flex;
+  justify-content: space-between;
+  max-width: 600px;
+  margin: 0 auto 8px;
+  font-size: 20px;
+  font-weight: bold;
+  color: #3b261a;
+}
+
+.scoreboard p {
+  margin: 0;
+}
+
+/* JS: the time turns red and pulses in the last seconds */
+#time.hurry {
+  color: #c0392b;
+  display: inline-block;
+  animation: pulse 0.5s ease-in-out infinite alternate;
+}
+
+@keyframes pulse {
+  from { transform: scale(1); }
+  to   { transform: scale(1.35); }
+}
+
+/* ---------- the playing field ---------- */
+/* position: relative makes the beans' left and top count from the field's corner */
+#field {
+  position: relative;
+  width: 600px;
+  max-width: 100%;
+  height: 360px;
+  margin: 0 auto;
+  overflow: hidden;
+  background-color: #efe4d3;
+  background-image: radial-gradient(#e2d3bd 1.5px, transparent 1.5px);
+  background-size: 22px 22px;
+  border: 3px solid #96603a;
+  border-radius: 12px;
+  box-sizing: content-box;
+}
+
+/* every bean: placed with left and top, which JavaScript changes */
+.bean {
+  position: absolute;
+  left: 275px;
+  top: 155px;
+  width: 50px;
+  height: 50px;
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-drag: none;
+  transition: transform 0.15s;
+}
+
+.bean:hover {
+  transform: scale(1.15);
+}
+
+/* JS: a golden bean glows */
+.bean.golden {
+  filter: drop-shadow(0 0 6px #ffd54a);
+}
+
+/* JS: a popped bean grows, spins, and fades away; it can no longer be clicked */
+.bean.popped {
+  animation: pop 0.4s ease-out forwards;
+  pointer-events: none;
+}
+
+@keyframes pop {
+  0%   { transform: scale(1);   opacity: 1; }
+  40%  { transform: scale(1.7) rotate(25deg); opacity: 1; }
+  100% { transform: scale(0.2) rotate(90deg); opacity: 0; }
+}
+
+/* ---------- message and button ---------- */
+#message {
+  min-height: 24px;
+  font-size: 18px;
+  color: #3b261a;
+}
+
+button {
+  padding: 10px 28px;
+  font-size: 17px;
+  color: #ffffff;
+  background-color: #96603a;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+button:hover {
+  background-color: #7a4a2a;
+}
+
+button:disabled {
+  background-color: #c9b8a6;
+  cursor: not-allowed;
+}

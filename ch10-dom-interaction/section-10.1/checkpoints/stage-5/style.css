@@ -1,0 +1,281 @@
+/* The Trailhead Menu Board
+   This file is finished. You do not need to change it.
+   JavaScript switches the classes marked "JS" on and off. */
+
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  background-color: #fbf7f1;
+  color: #2b2b2b;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 24px;
+  background-color: #3b261a;
+}
+
+.logo {
+  height: 44px;
+}
+
+.header-tools {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.fav-total {
+  margin: 0;
+  color: #f4f1ec;
+  font-size: 15px;
+}
+
+main {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 12px 20px 28px;
+}
+
+h1 {
+  color: #3b261a;
+  margin-bottom: 4px;
+  text-align: center;
+}
+
+#itemCount {
+  margin-top: 0;
+  text-align: center;
+  color: #6b5a4e;
+}
+
+button {
+  padding: 8px 16px;
+  font-size: 15px;
+  color: #ffffff;
+  background-color: #96603a;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+button:hover {
+  background-color: #7a4a2a;
+}
+
+button:disabled {
+  background-color: #c9b8a6;
+  cursor: not-allowed;
+}
+
+button.secondary {
+  background-color: #f4f1ec;
+  color: #3b261a;
+}
+
+/* ---------- filter buttons ---------- */
+.filters {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin: 12px 0 16px;
+}
+
+.filter-btn {
+  background-color: #f4f1ec;
+  color: #3b261a;
+  border: 2px solid #c9b8a6;
+}
+
+.filter-btn:hover {
+  background-color: #e8dccd;
+}
+
+/* JS: the filter that is chosen right now */
+.filter-btn.active {
+  background-color: #3b261a;
+  border-color: #3b261a;
+  color: #ffffff;
+}
+
+/* ---------- the menu cards ---------- */
+#menuGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.card {
+  position: relative;
+  padding: 14px 16px;
+  background-color: #ffffff;
+  border: 2px solid #e3d8cb;
+  border-radius: 10px;
+}
+
+.card-name {
+  margin: 0 36px 4px 0;
+  color: #3b261a;
+  font-size: 18px;
+}
+
+.card-info {
+  margin: 0 0 10px;
+  color: #6b5a4e;
+  text-transform: capitalize;
+}
+
+.details-btn {
+  padding: 5px 12px;
+  font-size: 14px;
+}
+
+/* The details are hidden ... */
+.details {
+  display: none;
+  margin: 10px 0 0;
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+/* JS: ... until the card has the class "open" */
+.card.open {
+  border-color: #96603a;
+}
+
+.card.open .details {
+  display: block;
+}
+
+/* The heart button in the top-right corner of each card */
+.fav-btn {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  padding: 2px 8px;
+  font-size: 20px;
+  color: #c9b8a6;
+  background-color: transparent;
+}
+
+.fav-btn:hover {
+  background-color: #f4f1ec;
+}
+
+/* JS: a favourite card has a red heart */
+.card.fav {
+  border-color: #c0392b;
+}
+
+.card.fav .fav-btn {
+  color: #c0392b;
+}
+
+/* JS: the "New" badge that JavaScript creates */
+.badge {
+  margin-left: 8px;
+  padding: 2px 8px;
+  font-size: 12px;
+  vertical-align: middle;
+  color: #ffffff;
+  background-color: #00796b;
+  border-radius: 10px;
+}
+
+/* ---------- pagination ---------- */
+.pagination {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 14px;
+  margin-top: 18px;
+}
+
+#pageInfo {
+  min-width: 100px;
+  text-align: center;
+  font-weight: bold;
+  color: #3b261a;
+}
+
+/* Used in Level Up 3: numbered page buttons */
+#pageNumbers {
+  display: flex;
+  gap: 6px;
+}
+
+#pageNumbers button {
+  padding: 6px 11px;
+  background-color: #f4f1ec;
+  color: #3b261a;
+}
+
+#pageNumbers button.active {
+  background-color: #3b261a;
+  color: #ffffff;
+}
+
+/* Used in Level Up 2: the search box */
+#searchBox {
+  display: block;
+  width: 260px;
+  margin: 0 auto 12px;
+  padding: 8px 10px;
+  font-size: 15px;
+  border: 2px solid #c9b8a6;
+  border-radius: 6px;
+}
+
+footer {
+  padding: 12px;
+  text-align: center;
+  font-size: 13px;
+  color: #6b5a4e;
+}
+
+/* ---------- JS: dark mode (the class "dark" on the body) ---------- */
+body.dark {
+  background-color: #1f1712;
+  color: #f4f1ec;
+}
+
+body.dark h1,
+body.dark #pageInfo,
+body.dark .card-name {
+  color: #f4f1ec;
+}
+
+body.dark #itemCount,
+body.dark .card-info,
+body.dark footer {
+  color: #c9b8a6;
+}
+
+body.dark .card {
+  background-color: #2e221b;
+  border-color: #4a3a2f;
+}
+
+body.dark .card.open {
+  border-color: #c9935f;
+}
+
+body.dark .card.fav {
+  border-color: #e05a4a;
+}
+
+body.dark .filter-btn,
+body.dark #pageNumbers button {
+  background-color: #2e221b;
+  color: #f4f1ec;
+  border-color: #4a3a2f;
+}
+
+body.dark .filter-btn.active,
+body.dark #pageNumbers button.active {
+  background-color: #c9935f;
+  border-color: #c9935f;
+  color: #1f1712;
+}

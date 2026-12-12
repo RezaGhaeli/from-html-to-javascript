@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+   <!--
+    Case Study 2: Designing a Page Layout with CSS Floats
+    Trailhead Coffee Roasters — Brew Guide
+    Author: [Student Name]
+    Filename: brew.html
+   -->
+   <meta charset="utf-8" />
+   <title>Trailhead Brew Guide</title>
+   <link href="layout.css" rel="stylesheet" />
+</head>
+
+<body>
+   <div class="page">
+
+      <header>
+         <img src="images/logo.png" alt="Trailhead Coffee Roasters" />
+         <p class="tagline">A short guide to brewing a better cup at home.</p>
+      </header>
+
+      <div class="columns">
+
+         <nav>
+            <h2>Methods</h2>
+            <ul>
+               <li><a href="#pourover">Pour-Over</a></li>
+               <li><a href="#press">French Press</a></li>
+               <li><a href="#drip">Auto Drip</a></li>
+               <li><a href="#cold">Cold Brew</a></li>
+               <li class="newgroup"><a href="https://www.trailheadroasters.example/">Shop Beans</a></li>
+               <li><a href="https://www.trailheadroasters.example/classes">Classes</a></li>
+            </ul>
+         </nav>
+
+         <main>
+            <article id="pourover">
+               <h1>Brewing at Home</h1>
+               <p>Great coffee is mostly good habits: fresh beans, a clean grinder,
+                  hot (not boiling) water, and a scale. Pick a method below and follow
+                  the ratio. Weigh everything and taste as you go.</p>
+               <h2>Pour-Over</h2>
+               <p>A bright, clean cup. Use a 1:16 ratio — 25&nbsp;g of coffee to
+                  400&nbsp;g of water at about 96&nbsp;&deg;C. Bloom for 30 seconds,
+                  then pour in slow spirals over three minutes.</p>
+               <h2>French Press</h2>
+               <p>A full-bodied cup. Steep a coarse grind for four minutes at a 1:15
+                  ratio, break the crust, skim, and press gently.</p>
+               <h2>Auto Drip</h2>
+               <p>The everyday workhorse. Use a medium grind, a 1:16 ratio, and rinse
+                  the paper filter first so your coffee never tastes of cardboard.</p>
+            </article>
+         </main>
+
+         <aside>
+            <h2>Barista Tip</h2>
+            <p>Buy whole beans and grind right before you brew. A burr grinder makes a
+               bigger difference than an expensive machine.</p>
+            <p class="quote">Weigh everything, taste everything, and never rush a shot.</p>
+         </aside>
+
+      </div>
+
+      <footer>
+         <p>Trailhead Coffee Roasters &#8226; 27 Ridgeline Ave., Portland, OR 97213</p>
+      </footer>
+
+   </div>
+</body>
+</html>

@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+   <!--
+      Case Study 5A: Adding Video and Audio
+      Trailhead Coffee Roasters — Visit the Roastery
+      Author: [Student Name]
+      Date:   [Date]
+
+      Filename: visit.html
+   -->
+   <meta charset="utf-8" />
+   <meta name="viewport" content="width=device-width, initial-scale=1" />
+   <title>Visit the Roastery | Trailhead Coffee Roasters</title>
+   <link href="styles.css" rel="stylesheet" />
+   <link href="media.css" rel="stylesheet" />
+</head>
+
+<body>
+   <div class="page">
+
+      <header>
+         <img class="logo" src="images/logo.png" alt="Trailhead Coffee Roasters" />
+         <p class="tagline">Small-batch coffee, fresh from the trail.</p>
+      </header>
+
+      <nav>
+         <ul>
+            <li><a href="#">Menu</a></li>
+            <li><a href="#">Beans</a></li>
+            <li><a href="#">Classes</a></li>
+            <li><a href="#tour" id="currentPage">Visit</a></li>
+            <li><a href="#">About</a></li>
+            <li class="cta"><a href="#">Book a Seat</a></li>
+         </ul>
+      </nav>
+
+      <section class="hero">
+         <!-- Stage 4: the background video goes here -->
+         <div class="hero-text">
+            <h1>Visit the Roastery</h1>
+            <p>Watch the roastery tour, listen to our podcast, then book a seat at
+               one of our Saturday coffee classes.</p>
+            <a class="btn" href="#">Book a Class</a>
+         </div>
+      </section>
+
+      <section class="tour" id="tour">
+         <h2>Take the Roastery Tour</h2>
+         <p class="intro">Thirty seconds from green bean to your cup. Press play, and turn on the
+            captions with the <strong>CC</strong> button if you are somewhere quiet.</p>
+         <figure class="video-frame">
+            <!-- Stage 1: add the tour video here -->
+            <figcaption>Narrated by Sam, our head roaster. Captions are available in English.</figcaption>
+         </figure>
+
+         <h3>Brew Along at Home</h3>
+         <p class="intro">Our baristas learned the V60 pour-over from this video. Watch it before
+            your Pour-Over Lab, and bring your questions.</p>
+         <figure class="video-frame">
+            <!-- Stage 2: add the YouTube video here -->
+            <figcaption>&ldquo;The Ultimate V60 Technique&rdquo; by James Hoffmann, on YouTube.</figcaption>
+         </figure>
+      </section>
+
+      <section class="radio" id="radio">
+         <h2>Trailhead Radio</h2>
+         <p class="intro">Our short podcast about brewing better coffee at home. New episodes on
+            the first Monday of every month.</p>
+         <figure class="audio-card">
+            <figcaption>
+               <strong>Episode 1: The Perfect Pour-Over</strong>
+               <span>Sam &amp; Dan &middot; 51 seconds</span>
+            </figcaption>
+            <!-- Stage 5: add the podcast audio player here -->
+         </figure>
+         <!-- Stage 5: wrap these paragraphs in <details> and add a <summary> -->
+         <div class="transcript">
+            <p><strong>Sam:</strong> Hi, and welcome to Trailhead Radio, episode one. I&rsquo;m Sam,
+               one of the roasters here at Trailhead.</p>
+            <p><strong>Dan:</strong> And I&rsquo;m Dan, from the caf&eacute;. Today, we&rsquo;re talking about
+               the pour-over.</p>
+            <p><strong>Sam:</strong> So Dan, what&rsquo;s the number one mistake people make at home?</p>
+            <p><strong>Dan:</strong> Water that&rsquo;s too hot. Let the kettle sit for thirty seconds after it
+               boils. You want about 94&deg;C.</p>
+            <p><strong>Sam:</strong> And the grind?</p>
+            <p><strong>Dan:</strong> Medium-fine, like table salt. Use about 15&nbsp;g of coffee for
+               250&nbsp;g of water.</p>
+            <p><strong>Sam:</strong> Pour a little water first, wait thirty seconds for the bloom, then pour
+               the rest slowly, in circles.</p>
+            <p><strong>Dan:</strong> The whole brew should take about three minutes. Taste it, and change
+               one thing at a time.</p>
+            <p><strong>Sam:</strong> Want to try it with us? Book a seat in our Pour-Over Lab, using our
+               booking page. See you on the trail!</p>
+         </div>
+      </section>
+
+      <footer>
+         <div class="footer-cols">
+            <div>
+               <h3>Visit</h3>
+               <p>27 Ridgeline Ave.<br />Portland, OR 97212</p>
+            </div>
+            <div>
+               <h3>Roastery Hours</h3>
+               <p>Mon&ndash;Fri: 7 a.m. &ndash; 6 p.m.<br />Sat&ndash;Sun: 8 a.m. &ndash; 5 p.m.</p>
+            </div>
+            <div>
+               <h3>Questions?</h3>
+               <p><a href="mailto:classes@trailhead.example">classes@trailhead.example</a></p>
+            </div>
+            <div>
+               <h3>Listen</h3>
+               <p><a href="#radio">Trailhead Radio</a><br /><a href="#tour">Roastery tour</a></p>
+            </div>
+         </div>
+         <p class="copyright">Trailhead Coffee Roasters &copy; 2026</p>
+      </footer>
+
+   </div>
+</body>
+</html>

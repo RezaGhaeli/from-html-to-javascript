@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Trailhead Menu Board</title>
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <header>
+    <img src="../images/logo.png" alt="Trailhead Coffee Roasters" class="logo">
+    <div class="header-tools">
+      <p class="fav-total">&hearts; Favourites: <span id="favCount">0</span></p>
+      <button id="themeButton" class="secondary">Dark mode</button>
+    </div>
+  </header>
+
+  <main>
+    <h1>Today's Menu</h1>
+    <p id="itemCount">Showing the menu</p>
+
+    <input type="search" id="searchBox" placeholder="Search the menu" aria-label="Search the menu">  <!-- Level Up 2 -->
+
+    <nav class="filters">
+      <button class="filter-btn active" data-category="all">All</button>
+      <button class="filter-btn" data-category="coffee">Coffee</button>
+      <button class="filter-btn" data-category="tea">Tea</button>
+      <button class="filter-btn" data-category="bakery">Bakery</button>
+      <button class="filter-btn" data-category="favourites">&hearts; Favourites</button>  <!-- Level Up 4 -->
+    </nav>
+
+    <section id="menuGrid">
+      <article class="card" data-new="no">
+        <h3 class="card-name">Trailhead Drip</h3>
+        <p class="card-info">coffee &middot; $3.25</p>
+        <button class="details-btn">Show details</button>
+        <p class="details">Our house blend, brewed fresh every hour. Smooth, nutty, and easy to love.</p>
+        <button class="fav-btn" aria-label="Favourite">&hearts;</button>
+      </article>
+
+      <article class="card" data-new="yes">
+        <h3 class="card-name">Summit Latte</h3>
+        <p class="card-info">coffee &middot; $5.10</p>
+        <button class="details-btn">Show details</button>
+        <p class="details">A double shot with steamed milk and a hint of vanilla. Our newest favourite.</p>
+        <button class="fav-btn" aria-label="Favourite">&hearts;</button>
+      </article>
+
+      <article class="card" data-new="no">
+        <h3 class="card-name">Earl Grey Fog</h3>
+        <p class="card-info">tea &middot; $4.75</p>
+        <button class="details-btn">Show details</button>
+        <p class="details">Earl Grey tea with steamed milk and vanilla. Cozy on a rainy day.</p>
+        <button class="fav-btn" aria-label="Favourite">&hearts;</button>
+      </article>
+
+      <article class="card" data-new="yes">
+        <h3 class="card-name">Maple Scone</h3>
+        <p class="card-info">bakery &middot; $3.95</p>
+        <button class="details-btn">Show details</button>
+        <p class="details">Baked every morning with real maple syrup and a crunchy sugar top.</p>
+        <button class="fav-btn" aria-label="Favourite">&hearts;</button>
+      </article>
+    </section>
+
+    <nav class="pagination">
+      <button id="prevButton">&larr; Prev</button>
+      <span id="pageInfo">Page 1 of 1</span>
+      <div id="pageNumbers"></div>  <!-- Level Up 3 -->
+      <button id="nextButton">Next &rarr;</button>
+    </nav>
+  </main>
+
+  <footer>
+    <p>Trailhead Coffee Roasters &middot; CSIS 1280 Module 10</p>
+  </footer>
+
+  <script src="../menu-data.js"></script>
+  <script src="app_levelup.js"></script>
+</body>
+</html>

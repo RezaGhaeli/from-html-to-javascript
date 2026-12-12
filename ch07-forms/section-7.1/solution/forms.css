@@ -1,0 +1,145 @@
+@charset "utf-8";
+
+/*
+   Case Study 5B: Building Forms
+   Trailhead Coffee Roasters — Book a Class
+
+   Every rule you write today goes in this file.
+
+   Author: [Student Name]
+   Date:   [Date]
+
+   Filename: forms.css (answer key)
+*/
+
+
+/* ---------- Form layout (Stage 4) ---------- */
+.booking-form {
+   max-width: 760px;
+   margin: 0 auto;
+}
+
+.booking-form fieldset {
+   background-color: white;
+   border: 1px solid rgb(225, 210, 190);
+   border-radius: 6px;
+   padding: 12px 20px 16px;
+   margin-bottom: 18px;
+}
+
+.booking-form legend {
+   font-family: "Trebuchet MS", Verdana, sans-serif;
+   font-weight: bold;
+   color: rgb(150, 96, 58);
+   padding: 0 8px;
+}
+
+.field {
+   display: grid;
+   grid-template-columns: 150px 1fr;   /* label | control */
+   align-items: center;
+   gap: 16px;
+   margin: 10px 0;
+}
+
+.field > label {
+   text-align: right;
+   font-weight: bold;
+}
+
+.booking-form input[type="text"],
+.booking-form input[type="email"],
+.booking-form input[type="tel"],
+.booking-form input[type="date"],
+.booking-form input[type="number"],
+.booking-form select,
+.booking-form textarea {
+   font: inherit;               /* controls do not inherit fonts by default */
+   width: 100%;
+   padding: 8px 10px;
+   border: 1px solid rgb(200, 175, 150);
+   border-radius: 4px;
+   background-color: rgb(255, 253, 250);
+}
+
+/* the small radio and checkbox groups */
+.booking-form .group {
+   border: none;
+   padding: 0;
+   margin: 10px 0 10px 166px;   /* line up with the controls */
+}
+
+.group legend {
+   padding: 0;
+   color: rgb(74, 60, 50);
+}
+
+.choices {
+   display: flex;
+   flex-wrap: wrap;
+   gap: 6px 22px;
+}
+
+.range {
+   display: flex;
+   align-items: center;
+   gap: 10px;
+}
+
+/* ---------- Buttons and feedback (Stage 4) ---------- */
+.form-buttons {
+   display: flex;
+   justify-content: flex-end;
+   gap: 12px;
+}
+
+.form-buttons button {
+   font: inherit;
+   font-weight: bold;
+   padding: 10px 22px;
+   border: none;
+   border-radius: 4px;
+   cursor: pointer;
+}
+
+button[type="submit"] {
+   background-color: rgb(0, 121, 107);
+   color: white;
+}
+
+button[type="reset"] {
+   background-color: rgb(240, 230, 220);
+   color: rgb(59, 38, 26);
+}
+
+.booking-form input:focus,
+.booking-form select:focus,
+.booking-form textarea:focus {
+   outline: 3px solid rgba(0, 121, 107, 0.35);
+   border-color: rgb(0, 121, 107);
+}
+
+/* only after the visitor has touched the field */
+.booking-form input:user-invalid,
+.booking-form select:user-invalid {
+   border-color: rgb(192, 57, 43);
+   background-color: rgb(253, 238, 236);
+}
+
+/* ---------- Phones: 600px and narrower (Stage 4) ---------- */
+@media (max-width: 600px) {
+
+   .field {
+      grid-template-columns: 1fr;   /* label above the control */
+      gap: 4px;
+   }
+
+   .field > label {
+      text-align: left;
+   }
+
+   .booking-form .group {
+      margin-left: 0;
+   }
+
+}
