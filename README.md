@@ -49,3 +49,7 @@ Practice lab solutions are not included here; they are for instructors.
 ## Software
 
 A modern browser (Chrome, Edge, Firefox or Safari) and [Visual Studio Code](https://code.visualstudio.com/) with the Live Server extension. Appendix A of the book walks through the setup.
+
+## License
+
+The code in this repository is released under the [MIT License](LICENSE).
